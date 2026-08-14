@@ -1,0 +1,2718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accolade Kitchen & Bath — St. Louis Luxury Kitchen & Bath Remodeling</title>
+<meta name="description" content="St. Louis kitchen & bath remodels by Accolade KB. Premier concept redesign, custom cabinetry, concierge service, and 20+ years of local excellence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Lenis Smooth Scroll CSS -->
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.1.9/dist/lenis.css">
+
+<style>
+/* ============================= TOKENS & RESET ============================= */
+:root{
+  --cream:#F8F5F2;
+  --cream-deep:#F0E9E2;
+  --cream-deeper:#E9DFD4;
+  --charcoal:#2C2C2C;
+  --charcoal-soft:#5A5450;
+  --taupe:#C4A484;
+  --umber:#A67C52;
+  --umber-dark:#8C6640;
+  --ink:#1C1917;
+  --ink-soft:#2A2522;
+  --line:#DFD2C1;
+  --white:#FFFFFF;
+
+  --font-display:'Fraunces', serif;
+  --font-body:'Manrope', sans-serif;
+
+  --radius-arch: 140px 140px 12px 12px;
+  --ease: cubic-bezier(.16,.84,.32,1);
+  --ease-soft: cubic-bezier(.22,.61,.36,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body{
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--charcoal);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+::selection{background:var(--taupe);color:var(--ink);}
+
+/* Scroll Progress Bar */
+.scroll-progress-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(196,164,132,0.15);
+  z-index: 1001;
+  pointer-events: none;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--umber), var(--taupe));
+  border-radius: 0 2px 2px 0;
+  box-shadow: 0 0 10px rgba(166,124,82,0.5);
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--font-body);
+  font-weight:700;
+  font-size:.72rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--umber-dark);
+}
+.eyebrow::before{
+  content:'';
+  width:22px;height:1px;
+  background:var(--umber-dark);
+  display:inline-block;
+  transition: width 0.4s var(--ease);
+}
+.eyebrow:hover::before { width: 36px; }
+
+h1,h2,h3,h4{
+  font-family:var(--font-display);
+  font-weight:600;
+  line-height:1.08;
+  color:var(--charcoal);
+  letter-spacing:-.01em;
+}
+.section-wrap{
+  max-width:1280px;
+  margin:0 auto;
+  padding:0 6vw;
+}
+.section-pad{ padding:120px 0; }
+@media(max-width:900px){ .section-pad{ padding:80px 0; } }
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:16px 32px;
+  border-radius:100px;
+  font-weight:700;
+  font-size:.85rem;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  transition:transform .5s var(--ease), box-shadow .5s var(--ease), background .4s ease, color .4s ease;
+  white-space:nowrap;
+  position: relative;
+  overflow: hidden;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 120%; height: 0%;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: height 0.5s ease;
+}
+.btn:hover::after { height: 300%; }
+.btn-primary{
+  background: linear-gradient(135deg, var(--umber), var(--umber-dark));
+  color:var(--white);
+  box-shadow: 0 10px 30px -10px rgba(140,102,64,.55);
+}
+.btn-primary:hover{ transform:translateY(-3px) scale(1.02); box-shadow:0 18px 40px -12px rgba(140,102,64,.65); }
+.btn-outline{
+  background:transparent;
+  color:var(--charcoal);
+  border:1.5px solid var(--charcoal);
+}
+.btn-outline:hover{ background:var(--charcoal); color:var(--cream); transform:translateY(-3px); }
+
+.arch-frame{
+  border-radius: 190px 190px 18px 18px;
+  overflow:hidden;
+  position:relative;
+  will-change: transform;
+}
+
+/* ============================= NAVBAR ============================= */
+.navbar{
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  padding:22px 6vw;
+  display:flex; align-items:center; justify-content:space-between;
+  transition: padding .5s var(--ease), background .5s var(--ease), box-shadow .5s var(--ease), transform .4s var(--ease);
+}
+.navbar.scrolled{
+  padding:14px 6vw;
+  background: rgba(248,245,242,.88);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 10px 40px -18px rgba(44,44,44,.25), inset 0 -1px 0 rgba(196,164,132,.25);
+}
+.navbar.nav-hidden { transform: translateY(-100%); }
+
+/* ============================= LUXURY ATTRACTIVE BRAND LOGO ============================= */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  position: relative;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1C1917 0%, #2A2522 100%);
+  border: 1px solid rgba(196, 164, 132, 0.45);
+  box-shadow: 0 8px 22px -4px rgba(0,0,0,0.35), inset 0 1px 1px rgba(255,255,255,0.25);
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  transition: transform 0.5s var(--ease), box-shadow 0.5s ease, border-color 0.4s ease, filter 0.5s ease;
+  will-change: transform;
+}
+.brand-mark::before {
+  content: '';
+  position: absolute; inset: -2px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(212,175,55,0.7) 0%, rgba(166,124,82,0.15) 50%, rgba(212,175,55,0.6) 100%);
+  z-index: -1;
+  opacity: 0.5;
+  transition: opacity 0.4s ease;
+}
+.brand:hover .brand-mark {
+  transform: scale(1.12) rotate(-4deg);
+  border-color: #E2C7A8;
+  box-shadow: 0 14px 34px rgba(166, 124, 82, 0.5), 0 0 24px rgba(212, 175, 55, 0.4);
+  filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.65));
+}
+.brand:hover .brand-mark::before { opacity: 1; }
+.brand-mark svg { width: 100%; height: 100%; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+.brand-text .b1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #1C1917 0%, #3D3530 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: color 0.3s ease;
+}
+.brand-text .b2 {
+  font-size: 0.62rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--umber-dark);
+  font-weight: 800;
+  margin-top: 3px;
+}
+
+.nav-links{ display:flex; align-items:center; gap:2px; }
+.nav-links li{ position:relative; }
+.nav-links a{
+  display:inline-block;
+  padding:10px 18px;
+  font-size:.86rem;
+  font-weight:600;
+  color:var(--charcoal-soft);
+  border-radius:100px;
+  transition: color .4s ease;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  left:18px; right:18px; bottom:6px;
+  height:2px;
+  background: linear-gradient(90deg, var(--umber), var(--taupe));
+  border-radius:2px;
+  transform:scaleX(0);
+  transform-origin:left;
+  transition: transform .45s var(--ease);
+}
+.nav-links a:hover{ color:var(--ink); }
+.nav-links a:hover::after{ transform:scaleX(1); }
+.nav-links li.active a{ color:var(--ink); }
+.nav-links li.active a::after{ transform:scaleX(1); }
+
+.nav-right{ display:flex; align-items:center; gap:16px; }
+.nav-phone{
+  display:flex; align-items:center; gap:8px;
+  font-weight:700; font-size:.86rem; color:var(--charcoal);
+  padding:8px 4px;
+}
+.nav-phone svg{ width:16px; height:16px; stroke:var(--umber-dark); }
+
+.hamburger{
+  display:none;
+  width:44px; height:44px;
+  border-radius:50%;
+  align-items:center; justify-content:center;
+  position:relative;
+  background: rgba(196,164,132,.16);
+}
+.hamburger span{
+  position:absolute;
+  width:20px; height:2px;
+  background:var(--charcoal);
+  border-radius:2px;
+  transition: transform .45s var(--ease), opacity .3s ease, top .45s var(--ease);
+}
+.hamburger span:nth-child(1){ top:16px; }
+.hamburger span:nth-child(2){ top:22px; }
+.hamburger span:nth-child(3){ top:28px; }
+.hamburger.open span:nth-child(1){ top:22px; transform:rotate(45deg); }
+.hamburger.open span:nth-child(2){ opacity:0; }
+.hamburger.open span:nth-child(3){ top:22px; transform:rotate(-45deg); }
+
+.mobile-drawer{
+  position:fixed; top:0; right:0; height:100vh; width:min(78vw,340px);
+  background: rgba(248,245,242,.98);
+  backdrop-filter: blur(20px);
+  z-index:999;
+  padding:110px 36px 40px;
+  transform: translateX(100%);
+  transition: transform .55s var(--ease);
+  box-shadow: -20px 0 60px rgba(44,44,44,.15);
+}
+.mobile-drawer.open{ transform:translateX(0); }
+.mobile-drawer a{
+  display:block;
+  padding:16px 0;
+  font-family:var(--font-display);
+  font-size:1.4rem;
+  border-bottom:1px solid var(--line);
+  opacity:0;
+  transform:translateX(30px);
+  transition: opacity .5s ease, transform .5s var(--ease);
+}
+.mobile-drawer.open a{ opacity:1; transform:translateX(0); }
+.drawer-cta{ margin-top:28px; }
+.drawer-overlay{
+  position:fixed; inset:0; background:rgba(28,25,23,.35); z-index:998;
+  opacity:0; pointer-events:none; transition:opacity .5s ease;
+}
+.drawer-overlay.open{ opacity:1; pointer-events:auto; }
+
+/* ============================= HERO ============================= */
+.hero{
+  position:relative;
+  padding:168px 6vw 100px;
+  overflow:hidden;
+}
+.hero-bg-glow{
+  position:absolute; top:-10%; right:-10%; width:640px; height:640px;
+  background: radial-gradient(circle, rgba(196,164,132,.35), transparent 70%);
+  filter:blur(20px);
+  z-index:0;
+}
+
+.hero-grid{
+  max-width:1280px; margin:0 auto;
+  display:grid;
+  grid-template-columns: 1fr 0.92fr;
+  align-items:center;
+  gap:0;
+  position:relative;
+  z-index:1;
+}
+.hero-copy{ position:relative; z-index:3; padding-right:20px; }
+.hero-copy h1{
+  font-size:clamp(2.4rem, 4.4vw, 3.7rem);
+  margin:22px 0 22px;
+}
+.hero-copy h1 em{ font-style:italic; color:var(--umber-dark); font-weight:500; display:inline-block; }
+.hero-copy p{
+  font-size:1.06rem;
+  line-height:1.75;
+  color:var(--charcoal-soft);
+  max-width:520px;
+  margin-bottom:38px;
+}
+.hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:44px; }
+.hero-trust{ display:flex; gap:30px; flex-wrap:wrap; }
+.hero-trust div{ display:flex; flex-direction:column; }
+.hero-trust .num{ font-family:var(--font-display); font-size:1.5rem; font-weight:600; color:var(--umber-dark); }
+.hero-trust .lbl{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--charcoal-soft); font-weight:700; margin-top:2px; }
+
+.hero-visual{
+  position:relative;
+  height:640px;
+  margin-left:-40px;
+  z-index:2;
+}
+.hv-main{
+  position:absolute;
+  top:0; right:0;
+  width:82%; height:82%;
+  border-radius: 18% 18% 4% 4% / 14% 14% 4% 4%;
+  overflow:hidden;
+  box-shadow: 0 40px 80px -30px rgba(44,44,44,.35);
+  will-change: transform;
+}
+.hv-main img{ width:100%; height:100%; object-fit:cover; transform: scale(1.1); }
+.hv-main::after{
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(180deg, rgba(248,245,242,0) 65%, rgba(248,245,242,.42) 100%);
+}
+.hv-float{
+  position:absolute;
+  bottom:2%; left:-6%;
+  width:42%;
+  border-radius: 100px 100px 16px 16px;
+  overflow:hidden;
+  box-shadow: 0 30px 60px -20px rgba(44,44,44,.4);
+  border:6px solid var(--cream);
+  z-index:4;
+  will-change: transform;
+}
+.hv-float img{ height:220px; object-fit:cover; width: 100%; }
+
+.hv-badge{
+  position:absolute; top:8%; right:4%; left:auto;
+  background: rgba(255,255,255,.9);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:16px 20px;
+  box-shadow: 0 20px 40px -16px rgba(44,44,44,.25);
+  display:flex; align-items:center; gap:12px;
+  z-index:5;
+  will-change: transform;
+}
+.hv-badge .ring{
+  width:44px; height:44px; border-radius:50%;
+  background: conic-gradient(var(--umber) 0 92%, var(--line) 0);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-weight:700; font-size:.72rem;
+}
+.hv-badge .ring::before{ content:'5★'; background:var(--cream); width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.62rem; }
+.hv-badge b{ font-size:.85rem; display:block; }
+.hv-badge span{ font-size:.72rem; color:var(--charcoal-soft); }
+
+@media(max-width:980px){
+  .hero-grid{ grid-template-columns:1fr; gap:40px; }
+  .hero-visual{ margin-left:0; height:auto; min-height:360px; order:-1; display:flex; flex-direction:column; align-items:center; position:relative; overflow:visible; }
+  .hero-copy{ padding-right:0; text-align:center; }
+  .hero-copy p{ margin-inline:auto; }
+  .hero-ctas, .hero-trust{ justify-content:center; }
+  .hv-main{ position:relative; width:90%; max-width:380px; height:320px; right:auto; top:auto; margin:0 auto; border-radius:120px 120px 20px 20px; }
+  .hv-badge{ position:relative; right:auto; top:auto; margin:-24px auto 0; z-index:5; width:fit-content; max-width:90%; box-shadow:0 12px 30px rgba(0,0,0,0.18); }
+  .hv-float{ position:relative; left:auto; bottom:auto; margin:12px auto 0; width:80%; max-width:280px; border-width:3px; }
+  .hv-float img{ height:140px; }
+}
+
+/* ============================= CARDS ============================= */
+.cards-section{ background:var(--cream); position:relative; }
+.section-head{ max-width:640px; margin-bottom:60px; }
+.section-head.center{ margin-left:auto; margin-right:auto; text-align:center; }
+.section-head h2{ font-size:clamp(1.9rem,3vw,2.6rem); margin-top:16px; }
+.section-head p{ color:var(--charcoal-soft); margin-top:16px; line-height:1.7; font-size:1.02rem; }
+
+.card-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:32px;
+}
+@media(max-width:980px){ .card-grid{ grid-template-columns:1fr; } }
+
+.tilt-card{
+  position:relative;
+  border-radius:28px;
+  padding:2px;
+  perspective:1000px;
+  will-change: transform, opacity;
+}
+.tilt-card .card-inner{
+  position:relative;
+  background: var(--white);
+  border-radius:26px;
+  overflow:hidden;
+  transform-style:preserve-3d;
+  box-shadow: 0 20px 50px -24px rgba(44,44,44,.25);
+  transition: box-shadow .5s var(--ease);
+  height:100%;
+}
+.tilt-card:hover .card-inner{ box-shadow: 0 40px 70px -20px rgba(140,102,64,.4); }
+.card-glow{
+  position:absolute; inset:-15%;
+  background: radial-gradient(circle at 30% 20%, rgba(196,164,132,.55), transparent 60%);
+  opacity:0;
+  transition:opacity .6s ease;
+  transform: translateZ(-1px);
+  pointer-events:none;
+  z-index:0;
+}
+.tilt-card:hover .card-glow{ opacity:1; }
+
+.card-media{
+  height:240px;
+  position:relative;
+  overflow:hidden;
+  transform: translateZ(40px);
+}
+.card-media img{
+  width:100%; height:100%; object-fit:cover;
+  transition: transform .8s var(--ease);
+}
+.tilt-card:hover .card-media img{ transform:scale(1.14) rotate(2deg); }
+.card-media::after{
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(180deg, rgba(28,25,23,0) 40%, rgba(28,25,23,.55) 100%);
+}
+.card-num{
+  position:absolute; top:16px; left:16px;
+  font-family:var(--font-display); font-style:italic; font-weight:500;
+  color:var(--white); font-size:.9rem;
+  background: rgba(28,25,23,.35);
+  backdrop-filter:blur(6px);
+  padding:5px 13px; border-radius:100px;
+  transform: translateZ(60px);
+}
+.card-body{ padding:28px 26px 30px; transform: translateZ(20px); position:relative; }
+.card-body h3{ font-size:1.28rem; margin-bottom:10px; }
+.card-body p{ color:var(--charcoal-soft); font-size:.92rem; line-height:1.65; margin-bottom:18px; }
+.card-link{
+  display:inline-flex; align-items:center; gap:8px;
+  font-weight:700; font-size:.78rem; letter-spacing:.05em; text-transform:uppercase;
+  color:var(--umber-dark);
+}
+.card-link svg{ width:14px; height:14px; transition:transform .4s var(--ease); }
+.tilt-card:hover .card-link svg{ transform:translateX(6px); }
+
+/* ============================= INTERACTIVE BEFORE/AFTER SLIDER ============================= */
+.ba-section { background: var(--cream-deep); }
+.ba-container {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  height: 520px;
+  margin: 0 auto;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px -25px rgba(44,44,44,0.35);
+  user-select: none;
+}
+@media(max-width:768px){ .ba-container{ height:360px; } }
+.ba-img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+}
+.ba-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.ba-after { z-index: 1; }
+.ba-before {
+  z-index: 2;
+  width: 50%;
+  overflow: hidden;
+}
+.ba-before img {
+  width: 1000px;
+  max-width: none;
+}
+@media(max-width:1080px){ .ba-before img { width: 100vw; } }
+
+.ba-handle {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 4px;
+  background: var(--white);
+  z-index: 3;
+  cursor: ew-resize;
+  transform: translateX(-50%);
+  box-shadow: 0 0 15px rgba(0,0,0,0.4);
+}
+.ba-handle-btn {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--umber);
+  color: var(--white);
+  transform: translate(-50%, -50%);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 20px rgba(166,124,82,0.6);
+  font-weight: 800; font-size: 1.1rem;
+}
+.ba-badge {
+  position: absolute;
+  top: 20px;
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(28,25,23,0.65);
+  color: var(--white);
+  backdrop-filter: blur(8px);
+  z-index: 4;
+}
+.ba-badge-before { left: 20px; }
+.ba-badge-after { right: 20px; }
+
+/* ============================= WHAT MAKES US BETTER ============================= */
+.better-section{
+  position:relative;
+  background: var(--ink);
+  color: var(--cream);
+  overflow:hidden;
+}
+.blueprint-bg{
+  position:absolute; inset:0;
+  opacity:.9;
+  background:
+    radial-gradient(ellipse 620px 460px at 12% 18%, rgba(196,164,132,.24), transparent 62%),
+    radial-gradient(ellipse 520px 520px at 92% 82%, rgba(166,124,82,.22), transparent 60%),
+    radial-gradient(ellipse 380px 380px at 55% 105%, rgba(196,164,132,.14), transparent 65%);
+  will-change: transform;
+}
+.blueprint-bg::after{
+  content:'';
+  position:absolute; inset:0;
+  opacity:.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.better-grid{
+  display:grid; grid-template-columns: .82fr 1fr;
+  gap:80px; align-items:center;
+  position:relative; z-index:2;
+}
+@media(max-width:980px){ .better-grid{ grid-template-columns:1fr; gap:50px; } }
+.better-media{ position:relative; }
+.better-media .arch-frame{ box-shadow:0 40px 80px -20px rgba(0,0,0,.5); border:6px solid rgba(196,164,132,.25); }
+.better-media img{ width:100%; height:520px; object-fit:cover; }
+.better-media .chip{
+  position:absolute; bottom:-24px; right:-24px;
+  background: var(--cream); color:var(--ink);
+  padding:18px 22px; border-radius:20px;
+  box-shadow:0 24px 50px -16px rgba(0,0,0,.5);
+  max-width:220px;
+  will-change: transform;
+}
+.better-media .chip b{ font-family:var(--font-display); font-size:1.4rem; display:block; color:var(--umber-dark); }
+.better-media .chip span{ font-size:.78rem; color:var(--charcoal-soft); }
+
+.better-copy .eyebrow{ color:var(--taupe); }
+.better-copy .eyebrow::before{ background:var(--taupe); }
+.better-copy h2{ color:var(--cream); font-size:clamp(1.9rem,3vw,2.5rem); margin:18px 0 20px; }
+.better-copy > p{ color:#C9C1B8; line-height:1.75; margin-bottom:34px; max-width:540px; }
+
+.better-features{ display:grid; grid-template-columns:1fr 1fr; gap:24px 30px; }
+@media(max-width:560px){ .better-features{ grid-template-columns:1fr; } }
+.bf-item{ display:flex; gap:14px; align-items:flex-start; opacity: 0; transform: translateY(20px); }
+.bf-icon{
+  width:42px; height:42px; flex:0 0 42px; border-radius:14px;
+  background: rgba(196,164,132,.15); border:1px solid rgba(196,164,132,.3);
+  display:flex; align-items:center; justify-content:center;
+  transition: transform 0.4s var(--ease), background 0.4s ease;
+}
+.bf-item:hover .bf-icon { transform: scale(1.1) rotate(-6deg); background: rgba(196,164,132,.3); }
+.bf-icon svg{ width:20px; height:20px; stroke:var(--taupe); }
+.bf-item h4{ color:var(--cream); font-size:1rem; font-weight:700; font-family:var(--font-body); margin-bottom:4px; }
+.bf-item p{ color:#B8AFA6; font-size:.85rem; line-height:1.5; }
+
+.counter-row{
+  position:relative; z-index:2;
+  margin-top:90px;
+  display:grid; grid-template-columns:repeat(3,1fr);
+  border-top:1px solid rgba(196,164,132,.22);
+  padding-top:56px;
+  gap:20px;
+}
+@media(max-width:700px){ .counter-row{ grid-template-columns:1fr; gap:40px; } }
+.counter-item{ text-align:center; }
+.counter-item .count{
+  font-family:var(--font-display); font-weight:600;
+  font-size:clamp(2.4rem,5vw,3.4rem);
+  color:var(--taupe);
+  display:flex; align-items:baseline; justify-content:center; gap:4px;
+}
+.counter-item .lbl{ margin-top:10px; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:#C9C1B8; }
+
+/* ============================= FREE EBOOK LEAD MAGNET ============================= */
+.ebook-section {
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.ebook-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  padding: 60px 8vw;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 50px;
+  align-items: center;
+  box-shadow: 0 30px 70px -30px rgba(44,44,44,0.18);
+}
+@media(max-width:900px){ .ebook-card { grid-template-columns: 1fr; text-align: center; padding: 40px 6vw; } }
+.ebook-cover {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.ebook-cover-img {
+  width: 260px;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -15px rgba(44,44,44,0.4);
+  transform: rotate(-3deg);
+  transition: transform 0.5s var(--ease);
+}
+.ebook-cover:hover .ebook-cover-img { transform: rotate(0deg) scale(1.04); }
+.ebook-badge-tag {
+  position: absolute;
+  top: -15px; right: 20px;
+  background: var(--umber);
+  color: var(--white);
+  padding: 8px 16px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ebook-copy h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 14px 0 16px; }
+.ebook-copy p { color: var(--charcoal-soft); line-height: 1.7; font-size: 1rem; margin-bottom: 24px; }
+.ebook-features-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 30px; text-align: left; }
+@media(max-width:600px){ .ebook-features-list { grid-template-columns: 1fr; } }
+.ef-item { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; font-weight: 600; color: var(--charcoal); }
+.ef-item svg { width: 18px; height: 18px; stroke: var(--umber); flex-shrink: 0; }
+
+/* ============================= VENDORS MARQUEE ============================= */
+.vendors-section{ padding:100px 0; background:var(--cream-deep); overflow:hidden; }
+.marquee-track{ overflow:hidden; position:relative; margin:14px 0; }
+.marquee-track::before, .marquee-track::after{
+  content:''; position:absolute; top:0; bottom:0; width:120px; z-index:2;
+}
+.marquee-track::before{ left:0; background:linear-gradient(90deg, var(--cream-deep), transparent); }
+.marquee-track::after{ right:0; background:linear-gradient(270deg, var(--cream-deep), transparent); }
+.marquee-row{ display:flex; width:max-content; gap:20px; will-change: transform; }
+.vendor-chip{
+  display:flex; align-items:center; gap:10px;
+  background:var(--white);
+  border:1px solid var(--line);
+  padding:18px 30px;
+  border-radius:16px;
+  font-family:var(--font-display);
+  font-weight:600; font-size:1.05rem;
+  color:var(--charcoal);
+  white-space:nowrap;
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s ease;
+}
+.vendor-chip:hover{ transform:translateY(-6px) scale(1.04); box-shadow:0 18px 34px -14px rgba(140,102,64,.4); border-color:var(--taupe); }
+.vendor-chip .dot{ width:8px; height:8px; border-radius:50%; background:var(--umber); }
+
+/* ============================= LIFESTYLE SOLUTIONS ============================= */
+.solutions-wrap{
+  display:grid; grid-template-columns:.8fr 1.2fr; gap:48px; align-items:stretch;
+}
+@media(max-width:980px){ .solutions-wrap{ grid-template-columns:1fr; } }
+
+.solutions-media{ position:relative; min-height:360px; }
+.solutions-media .arch-frame{ height:100%; box-shadow:0 30px 70px -26px rgba(44,44,44,.32); }
+.solutions-media img{ width:100%; height:100%; object-fit:cover; transition:transform 1.2s var(--ease); will-change: transform; }
+.solutions-media:hover img{ transform:scale(1.07); }
+.solutions-media .sm-badge{
+  position:absolute; top:24px; left:24px;
+  background:rgba(255,255,255,.9); backdrop-filter:blur(8px);
+  border-radius:100px; padding:10px 18px;
+  display:flex; align-items:center; gap:8px;
+  font-size:.76rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--umber-dark);
+  box-shadow:0 14px 30px -14px rgba(44,44,44,.3);
+  will-change: transform;
+}
+.solutions-media .sm-badge::before{ content:''; width:8px; height:8px; border-radius:50%; background:var(--umber); }
+
+.solutions-grid{
+  display:grid; grid-template-columns:repeat(2,1fr); gap:2px;
+  background:var(--line);
+  border-radius:28px; overflow:hidden;
+  box-shadow:0 30px 70px -30px rgba(44,44,44,.25);
+}
+@media(max-width:560px){ .solutions-grid{ grid-template-columns:1fr; } }
+.solution-tile{
+  background:var(--white);
+  padding:36px 30px;
+  transition: background .4s ease, transform .45s var(--ease), box-shadow .45s var(--ease);
+  position:relative;
+  will-change: transform, opacity;
+}
+.solution-tile:hover{ background:var(--cream); transform:translateY(-6px); box-shadow:0 20px 40px -20px rgba(140,102,64,.35); z-index:2; }
+.solution-tile .si{
+  width:50px; height:50px; border-radius:15px;
+  background: linear-gradient(135deg, rgba(196,164,132,.25), rgba(166,124,82,.15));
+  display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+  transition: transform .5s var(--ease);
+}
+.solution-tile:hover .si{ transform:rotate(-8deg) scale(1.12); }
+.solution-tile .si svg{ width:22px; height:22px; stroke:var(--umber-dark); }
+.solution-tile h4{ font-family:var(--font-display); font-size:1.08rem; margin-bottom:8px; }
+.solution-tile p{ font-size:.85rem; color:var(--charcoal-soft); line-height:1.6; }
+
+/* ============================= PROCESS ============================= */
+.process-section{ background:var(--cream); position:relative; }
+.process-list{ position:relative; margin-top:70px; }
+.process-line-track {
+  position:absolute; left:39px; top:16px; bottom:16px; width:2px;
+  background: var(--line);
+  z-index: 1;
+}
+.process-line-progress {
+  position:absolute; left:39px; top:16px; height:0%; width:2px;
+  background: linear-gradient(180deg, var(--umber), var(--taupe));
+  z-index: 1;
+}
+@media(max-width:700px){
+  .process-line-track, .process-line-progress { left:27px; }
+}
+
+.process-item{
+  display:grid; grid-template-columns:80px 1fr; gap:30px;
+  padding-bottom:64px; position:relative;
+  opacity: 0;
+  transform: translateY(30px);
+}
+.process-item:last-child{ padding-bottom:0; }
+@media(max-width:700px){ .process-item{ grid-template-columns:56px 1fr; gap:20px; } }
+.pi-num{
+  width:80px; height:80px; border-radius:50%;
+  background: var(--white);
+  border:2px solid var(--taupe);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-size:1.5rem; font-weight:600; color:var(--umber-dark);
+  position:relative; z-index:2;
+  transition: transform .5s var(--ease), background .4s ease, color .4s ease, border-color .4s ease, box-shadow .4s ease;
+  will-change: transform;
+}
+@media(max-width:700px){ .pi-num{ width:56px; height:56px; font-size:1.1rem; } }
+.process-item.active .pi-num {
+  background: var(--umber);
+  color: var(--white);
+  border-color: var(--umber-dark);
+  box-shadow: 0 0 25px rgba(166,124,82,0.4);
+  transform: scale(1.1);
+}
+.process-item:hover .pi-num{ background:var(--umber); color:var(--white); transform:scale(1.12) rotate(-6deg); }
+.pi-body{ padding-top:10px; }
+.pi-body h3{ font-size:1.5rem; margin-bottom:12px; }
+.pi-body p{ color:var(--charcoal-soft); line-height:1.75; max-width:600px; margin-bottom:8px; font-size:.98rem; }
+
+/* ============================= TESTIMONIALS ============================= */
+.testimonial-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+@media(max-width:980px){ .testimonial-grid{ grid-template-columns:1fr; } }
+.t-card{
+  background:var(--white);
+  border-radius:24px;
+  padding:38px 32px;
+  border:1px solid var(--line);
+  position:relative;
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+  will-change: transform, opacity;
+}
+.t-card:hover{ transform:translateY(-8px); box-shadow:0 30px 60px -24px rgba(44,44,44,.28); }
+.t-quote{ font-family:var(--font-display); font-size:3rem; color:var(--taupe); line-height:0; position:relative; top:18px; font-style:italic; }
+.t-stars{ display:flex; gap:3px; margin-bottom:16px; color:var(--umber); font-size:.9rem; }
+.t-card p{ color:var(--charcoal-soft); font-size:.95rem; line-height:1.75; margin-bottom:24px; }
+.t-person{ display:flex; align-items:center; gap:12px; }
+.t-avatar{
+  width:44px; height:44px; border-radius:50%;
+  background: linear-gradient(135deg, var(--taupe), var(--umber-dark));
+  display:flex; align-items:center; justify-content:center;
+  color:var(--white); font-family:var(--font-display); font-weight:600;
+}
+.t-person b{ display:block; font-size:.92rem; }
+.t-person span{ font-size:.76rem; color:var(--charcoal-soft); }
+
+/* ============================= ST. LOUIS SERVICE AREA (HIGH-ELEGANCE REDESIGN) ============================= */
+.service-area-section {
+  position: relative;
+  background: linear-gradient(145deg, #1A2219 0%, #141A13 50%, #0E130D 100%);
+  color: var(--cream);
+  padding: 120px 0 100px;
+  overflow: hidden;
+  border-top: 1px solid rgba(196, 164, 132, 0.3);
+  border-bottom: 1px solid rgba(196, 164, 132, 0.3);
+}
+.service-area-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: 
+    radial-gradient(circle at 50% -10%, rgba(196,164,132,0.28), transparent 60%),
+    radial-gradient(circle at 85% 90%, rgba(166,124,82,0.18), transparent 55%),
+    radial-gradient(rgba(196, 164, 132, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px;
+  pointer-events: none;
+}
+.service-head-wrap {
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto 55px;
+  position: relative;
+  z-index: 2;
+}
+.service-head-wrap .eyebrow {
+  color: var(--taupe);
+  justify-content: center;
+  letter-spacing: 0.26em;
+}
+.service-head-wrap .eyebrow::before { background: var(--taupe); width: 30px; }
+.service-head-wrap h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+  font-weight: 500;
+  margin-top: 16px;
+  line-height: 1.12;
+  background: linear-gradient(135deg, #FFF9F2 0%, #E8D7C3 45%, #C4A484 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.service-head-wrap h2 em {
+  font-style: italic;
+  font-family: var(--font-display);
+  color: #E2C7A8;
+  -webkit-text-fill-color: #E2C7A8;
+}
+.service-head-wrap p {
+  color: #D4C9BD;
+  font-size: 1.12rem;
+  margin-top: 16px;
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+.area-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  max-width: 1080px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+.area-pill-item {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(196, 164, 132, 0.32);
+  padding: 15px 30px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  color: #FAF6F0;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  transition: transform 0.45s var(--ease), border-color 0.4s ease, background 0.45s ease, box-shadow 0.45s ease, color 0.3s ease;
+  will-change: transform;
+  position: relative;
+  overflow: hidden;
+}
+.area-pill-item::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(196,164,132,0.35) 0%, rgba(166,124,82,0.4) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.area-pill-item:hover::before {
+  opacity: 1;
+}
+.area-pill-item:hover {
+  transform: translateY(-8px) scale(1.05) rotate(-0.5deg);
+  border-color: #E2C7A8;
+  box-shadow: 0 20px 45px -10px rgba(166, 124, 82, 0.6), 0 0 30px rgba(196, 164, 132, 0.35);
+  color: var(--white);
+}
+.area-pill-item svg {
+  width: 18px; height: 18px;
+  stroke: var(--taupe);
+  position: relative; z-index: 2;
+  transition: transform 0.4s var(--ease), stroke 0.3s ease;
+}
+.area-pill-item:hover svg {
+  stroke: #FFF;
+  transform: scale(1.25) rotate(-12deg);
+}
+.area-pill-item span {
+  position: relative; z-index: 2;
+}
+
+/* Service Strip Marquee connected below pills */
+.service-photo-marquee {
+  margin-top: 60px;
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+.service-photo-track {
+  display: flex;
+  gap: 20px;
+  animation: marqueeScroll 35s linear infinite;
+  width: max-content;
+}
+.service-photo-track:hover { animation-play-state: paused; }
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.service-photo-card {
+  width: 240px; height: 160px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(196, 164, 132, 0.3);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  transition: transform 0.4s var(--ease), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.service-photo-card img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+.service-photo-card:hover {
+  transform: scale(1.06) translateY(-4px);
+  border-color: var(--taupe);
+  box-shadow: 0 18px 40px rgba(166, 124, 82, 0.4);
+}
+.service-photo-card:hover img { transform: scale(1.12); }
+.service-photo-badge {
+  position: absolute; bottom: 10px; left: 10px; right: 10px;
+  background: rgba(20,26,19,0.85); backdrop-filter: blur(8px);
+  color: var(--cream); font-size: 0.75rem; font-weight: 700;
+  padding: 6px 12px; border-radius: 8px; text-align: center;
+  border: 1px solid rgba(196,164,132,0.25);
+  pointer-events: none;
+}
+
+/* Neighborhood Modal Card */
+.neighborhood-modal {
+  position: fixed; inset: 0;
+  background: rgba(12,16,11,0.88);
+  backdrop-filter: blur(16px);
+  z-index: 2500;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+}
+.neighborhood-modal.active { opacity: 1; pointer-events: auto; }
+.neighborhood-modal-box {
+  width: min(90vw, 520px);
+  background: linear-gradient(145deg, #1C241B, #121811);
+  border: 1.5px solid rgba(196, 164, 132, 0.4);
+  border-radius: 28px;
+  padding: 36px 32px;
+  position: relative;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 40px rgba(196,164,132,0.2);
+  color: var(--cream);
+  transform: scale(0.9);
+  transition: transform 0.4s var(--ease);
+}
+.neighborhood-modal.active .neighborhood-modal-box { transform: scale(1); }
+.neighborhood-modal-close {
+  position: absolute; top: 18px; right: 20px;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.1); color: var(--cream);
+  display: grid; place-items: center; font-size: 1.1rem; cursor: pointer;
+  transition: background 0.3s;
+}
+.neighborhood-modal-close:hover { background: rgba(196,164,132,0.3); }
+
+/* ============================= HIGH-VISIBILITY VIDEO HOVER GALLERY ============================= */
+.gallery-section {
+  background: linear-gradient(180deg, #F8F5F2 0%, #F0E9E2 100%);
+  position: relative;
+  overflow: hidden;
+}
+.gallery-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--ink), var(--ink-soft));
+  color: #FFF;
+  border: 1px solid rgba(196, 164, 132, 0.4);
+  padding: 10px 22px;
+  border-radius: 100px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 25px -5px rgba(28,25,23,0.3);
+}
+.badge-pulse {
+  width: 10px; height: 10px;
+  background: #00FF87;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #00FF87;
+  animation: pulseGlow 1.5s infinite;
+}
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.6; }
+}
+
+/* Filter Tabs */
+.gallery-filter-wrap {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+.gal-filter-btn {
+  padding: 12px 24px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.02em;
+  border: 1.5px solid rgba(140, 102, 64, 0.25);
+  background: var(--white);
+  color: var(--charcoal);
+  cursor: pointer;
+  transition: all 0.35s var(--ease);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+.gal-filter-btn:hover, .gal-filter-btn.active {
+  background: linear-gradient(135deg, var(--umber), var(--umber-dark));
+  color: var(--white);
+  border-color: var(--umber-dark);
+  box-shadow: 0 12px 28px -6px rgba(140,102,64,0.45);
+  transform: translateY(-2px);
+}
+
+.video-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 45px;
+}
+@media(max-width:980px){ .video-gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+@media(max-width:640px){ .video-gallery-grid { grid-template-columns: 1fr; } }
+
+.v-gal-card {
+  position: relative;
+  border-radius: 30px;
+  overflow: hidden;
+  height: 420px;
+  box-shadow: 0 22px 60px -15px rgba(28,25,23,0.22), 0 0 0 1px rgba(196,164,132,0.2);
+  background: var(--ink);
+  cursor: pointer;
+  will-change: transform;
+  transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease), border-color 0.4s ease;
+  perspective: 1000px;
+}
+.v-gal-card:hover {
+  transform: translateY(-12px) scale(1.025);
+  box-shadow: 0 38px 80px -18px rgba(140,102,64,0.5), 0 0 0 2px var(--taupe);
+}
+
+/* Image Thumbnail */
+.v-gal-thumb {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease), filter 0.8s ease, opacity 0.6s ease;
+  will-change: transform, opacity;
+}
+.v-gal-card:hover .v-gal-thumb {
+  transform: scale(1.12);
+  filter: brightness(0.85);
+}
+
+/* HTML5 Hover Video Overlay */
+.v-gal-video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s var(--ease), transform 0.8s var(--ease);
+  will-change: opacity, transform;
+}
+.v-gal-card.playing .v-gal-video {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+/* Play Icon Overlay before Hover */
+.v-play-trigger {
+  position: absolute; top: 44%; left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  background: rgba(28,25,23,0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255,255,255,0.4);
+  display: grid; place-items: center;
+  color: var(--white); font-size: 1.5rem;
+  z-index: 5;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+  transition: transform 0.5s var(--ease), opacity 0.4s ease, background 0.3s ease;
+  pointer-events: none;
+}
+.v-play-trigger svg {
+  width: 26px; height: 26px; fill: var(--white); margin-left: 3px;
+}
+.v-gal-card:hover .v-play-trigger {
+  transform: translate(-50%, -50%) scale(1.15);
+  background: rgba(166,124,82,0.92);
+  border-color: var(--taupe);
+  opacity: 0.9;
+}
+.v-gal-card.playing .v-play-trigger {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.5);
+}
+
+/* Video Badge Indicator */
+.v-badge {
+  position: absolute;
+  top: 20px; left: 20px;
+  background: rgba(28,25,23,0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: var(--white);
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex; align-items: center; gap: 9px;
+  z-index: 6;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  transition: background 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
+}
+.v-badge-dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--taupe);
+  transition: background 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+}
+.v-gal-card.playing .v-badge {
+  background: rgba(140,102,64,0.95);
+  border-color: #E2C7A8;
+}
+.v-gal-card.playing .v-badge-dot {
+  background: #00FF87;
+  box-shadow: 0 0 12px #00FF87;
+  animation: pulseGlow 1.2s infinite;
+}
+
+/* Equalizer Bars on Playing */
+.v-eq-bar {
+  display: none;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+.v-gal-card.playing .v-eq-bar { display: flex; }
+.v-eq-bar span {
+  width: 3px; height: 100%; background: #00FF87; border-radius: 2px;
+  animation: eqWave 0.8s ease-in-out infinite alternate;
+}
+.v-eq-bar span:nth-child(2) { animation-delay: 0.2s; }
+.v-eq-bar span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes eqWave { 0% { height: 30%; } 100% { height: 100%; } }
+
+/* Card Information Gradient Overlay */
+.v-gal-info {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(28,25,23,0) 35%, rgba(18,15,13,0.92) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 32px 28px;
+  color: var(--white);
+  z-index: 4;
+  transition: transform 0.4s var(--ease);
+}
+.v-gal-info h4 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  color: var(--white);
+  margin-top: 6px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.v-gal-info p {
+  font-size: 0.9rem;
+  color: #E0D6CB;
+  margin-top: 6px;
+  opacity: 0.95;
+  line-height: 1.5;
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* Video Progress Bar */
+.v-card-progress {
+  position: absolute; bottom: 0; left: 0; width: 0%; height: 4px;
+  background: linear-gradient(90deg, #00FF87, var(--taupe));
+  z-index: 8;
+  transition: width 0.1s linear;
+}
+
+/* Fullscreen Video Modal Popup */
+.video-modal {
+  position: fixed; inset: 0;
+  background: rgba(12,10,9,0.94);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease);
+}
+.video-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal-box {
+  width: min(92vw, 980px);
+  background: var(--ink-soft);
+  border: 1px solid rgba(196,164,132,0.35);
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 45px 100px rgba(0,0,0,0.7), 0 0 50px rgba(196,164,132,0.25);
+  position: relative;
+  transform: scale(0.9);
+  transition: transform 0.5s var(--ease);
+}
+.video-modal.open .modal-box {
+  transform: scale(1);
+}
+.modal-close-btn {
+  position: absolute; top: 18px; right: 22px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.18);
+  color: var(--white);
+  font-size: 1.5rem;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.modal-close-btn:hover {
+  background: var(--umber);
+  transform: rotate(90deg) scale(1.1);
+}
+.modal-close-btn:hover {
+  background: var(--umber);
+  transform: scale(1.1) rotate(90deg);
+}
+.modal-video-player {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #000;
+  display: block;
+}
+.modal-video-body {
+  padding: 24px 30px;
+  color: var(--cream);
+}
+
+/* ============================= CTA BAND & LEAD FORM ============================= */
+.cta-band{
+  position:relative;
+  background: var(--ink);
+  color:var(--cream);
+  padding:110px 6vw;
+  overflow:hidden;
+}
+.cta-band::before{
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(60% 120% at 50% 0%, rgba(196,164,132,.28), transparent 70%);
+  will-change: transform;
+}
+.cta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+@media(max-width:980px){ .cta-grid { grid-template-columns: 1fr; gap: 40px; } }
+.cta-copy h2{ color:var(--cream); font-size:clamp(2rem,4vw,3rem); margin-bottom:22px; }
+.cta-copy p{ color:#C9C1B8; margin-bottom:30px; line-height:1.7; font-size: 1.02rem; }
+
+/* Interactive Lead Form */
+.lead-form-card {
+  background: var(--white);
+  color: var(--charcoal);
+  border-radius: 28px;
+  padding: 40px 36px;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.4);
+}
+.lead-form-card h3 { font-size: 1.4rem; margin-bottom: 6px; }
+.lead-form-card p { font-size: 0.88rem; color: var(--charcoal-soft); margin-bottom: 24px; }
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--charcoal-soft); margin-bottom: 6px; }
+.form-control {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  font-family: inherit;
+  font-size: 0.92rem;
+  background: var(--cream);
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.form-control:focus { outline: none; border-color: var(--umber); background: var(--white); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media(max-width:600px){ .form-row { grid-template-columns: 1fr; } }
+.btn-submit {
+  width: 100%;
+  margin-top: 10px;
+  padding: 18px;
+  border-radius: 100px;
+}
+
+/* ============================= FOOTER ============================= */
+footer{ background:var(--ink-soft); color:#D8D0C6; padding:90px 6vw 30px; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:50px; padding-bottom:60px; border-bottom:1px solid rgba(196,164,132,.18); }
+@media(max-width:900px){ .footer-grid{ grid-template-columns:1fr 1fr; } }
+@media(max-width:560px){ .footer-grid{ grid-template-columns:1fr; } }
+.footer-brand .brand-text .b1{ color:var(--cream); }
+footer p.about{ margin-top:18px; font-size:.88rem; line-height:1.7; color:#B8AFA6; max-width:280px; }
+footer h5{ font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; color:var(--taupe); margin-bottom:20px; font-weight:700; }
+footer ul li{ margin-bottom:12px; }
+footer ul a{ font-size:.9rem; color:#C9C1B8; transition:color .3s ease, padding-left .3s ease; }
+footer ul a:hover{ color:var(--taupe); padding-left:4px; }
+.footer-badge{ display:inline-flex; align-items:center; gap:10px; margin-top:20px; padding:10px 16px; border:1px solid rgba(196,164,132,.3); border-radius:100px; font-size:.76rem; color:#C9C1B8; }
+.newsletter-form{ display:flex; margin-top:10px; border-radius:100px; overflow:hidden; border:1px solid rgba(196,164,132,.3); }
+.newsletter-form input{ flex:1; background:transparent; border:none; padding:14px 18px; color:var(--cream); font-family:inherit; font-size:.85rem; }
+.newsletter-form input::placeholder{ color:#8b8378; }
+.newsletter-form button{ background:var(--umber); color:var(--white); padding:0 22px; font-weight:700; font-size:.8rem; transition:background .3s ease; }
+.newsletter-form button:hover{ background:var(--umber-dark); }
+.footer-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top:26px; flex-wrap:wrap; gap:14px; }
+.footer-bottom p{ font-size:.8rem; color:#8b8378; }
+.socials{ display:flex; gap:12px; }
+.socials a{ width:38px; height:38px; border-radius:50%; border:1px solid rgba(196,164,132,.3); display:flex; align-items:center; justify-content:center; transition:transform .4s var(--ease), background .3s ease; }
+.socials a:hover{ background:var(--umber); transform:translateY(-4px); }
+.socials svg{ width:16px; height:16px; stroke:#C9C1B8; }
+.socials a:hover svg{ stroke:var(--white); }
+
+/* Back to top floating button */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--umber);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(166,124,82,0.4);
+  z-index: 99;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s var(--ease), background 0.3s ease;
+}
+.back-to-top.visible { opacity: 1; pointer-events: auto; }
+.back-to-top:hover { background: var(--umber-dark); transform: translateY(-4px) scale(1.08); }
+.back-to-top svg { width: 20px; height: 20px; stroke: currentColor; }
+
+@media(max-width:900px){
+  .nav-links, .nav-phone{ display:none; }
+  .hamburger{ display:flex; }
+}
+
+/* ============================= UNIVERSAL MOBILE RESPONSIVE SYSTEM (< 768px & 320px) ============================= */
+@media (max-width: 768px) {
+  /* Global Box Sizing & Overflows */
+  html, body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    position: relative;
+  }
+  *, *::before, *::after {
+    box-sizing: border-box !important;
+  }
+  img, video, canvas, svg {
+    max-width: 100% !important;
+  }
+
+  .section-pad { padding: 55px 0 !important; }
+  .section-wrap { padding: 0 16px !important; width: 100% !important; box-sizing: border-box !important; }
+
+  /* Typography Scaling */
+  h1 { font-size: clamp(1.75rem, 7vw, 2.25rem) !important; line-height: 1.15 !important; letter-spacing: -0.01em !important; }
+  h2 { font-size: clamp(1.48rem, 6vw, 1.9rem) !important; line-height: 1.2 !important; }
+  h3 { font-size: 1.28rem !important; }
+  h4 { font-size: 1.15rem !important; }
+  .eyebrow { font-size: 0.65rem !important; letter-spacing: 0.16em !important; }
+
+  /* Navbar & Brand Header */
+  .navbar { padding: 12px 16px !important; width: 100% !important; flex-wrap: nowrap !important; }
+  .navbar.scrolled { padding: 10px 16px !important; }
+  .brand { gap: 8px !important; max-width: 65% !important; }
+  .brand-mark { width: 36px !important; height: 36px !important; padding: 4px !important; border-radius: 10px !important; flex-shrink: 0 !important; }
+  .brand-text .b1 { font-size: 1.05rem !important; }
+  .brand-text .b2 { font-size: 0.5rem !important; letter-spacing: 0.16em !important; }
+  .nav-right { gap: 8px !important; flex-shrink: 0 !important; }
+  .nav-right .btn-primary { display: none !important; } /* Hidden from mobile navbar to prevent squeezing against logo; CTA is in mobile drawer and hero */
+  .hamburger { width: 38px !important; height: 38px !important; flex-shrink: 0 !important; }
+
+  /* Hero Section */
+  .hero { padding: 110px 16px 45px !important; text-align: center !important; overflow: hidden !important; }
+  .hero-grid { grid-template-columns: 1fr !important; gap: 28px !important; }
+  .hero-copy p { font-size: 0.94rem !important; margin: 0 auto 22px !important; line-height: 1.6 !important; }
+  .hero-ctas { width: 100% !important; flex-direction: column !important; gap: 10px !important; }
+  .hero-ctas .btn { width: 100% !important; justify-content: center !important; padding: 13px 18px !important; font-size: 0.8rem !important; text-align: center !important; }
+  .hero-trust { flex-direction: column !important; gap: 14px !important; text-align: center !important; align-items: center !important; border-top: 1px solid var(--line) !important; padding-top: 20px !important; }
+
+  /* Hero Visual & Badges - FIXED POSITIONING */
+  .hero-visual { width: 100% !important; margin: 0 auto !important; height: auto !important; min-height: 300px !important; display: flex !important; flex-direction: column !important; align-items: center !important; position: relative !important; }
+  .hv-main { position: relative !important; width: 92% !important; max-width: 320px !important; height: 260px !important; right: auto !important; top: auto !important; margin: 0 auto !important; border-radius: 100px 100px 18px 18px !important; }
+  .hv-badge { position: relative !important; top: auto !important; right: auto !important; left: auto !important; margin: -20px auto 0 !important; z-index: 5 !important; width: fit-content !important; max-width: 90% !important; box-shadow: 0 12px 28px rgba(0,0,0,0.18) !important; padding: 12px 16px !important; }
+  .hv-float { position: relative !important; left: auto !important; bottom: auto !important; margin: 12px auto 0 !important; width: 80% !important; max-width: 240px !important; border-width: 3px !important; }
+  .hv-float img { height: 120px !important; }
+
+  /* Buttons Global */
+  .btn { width: 100% !important; text-align: center !important; justify-content: center !important; box-sizing: border-box !important; }
+
+  /* Services & Features Grid */
+  .section-head { text-align: center !important; margin-bottom: 28px !important; }
+  .card-grid { grid-template-columns: 1fr !important; gap: 22px !important; }
+  .feature-card { padding: 20px 16px !important; text-align: center !important; }
+  .card-icon { margin: 0 auto 12px !important; }
+  .card-media { height: 180px !important; }
+
+  /* Before & After Slider Section */
+  .ba-container { height: 240px !important; border-radius: 16px !important; width: 100% !important; }
+  .ba-handle { width: 36px !important; height: 36px !important; }
+  .ba-label { padding: 4px 10px !important; font-size: 0.68rem !important; top: 10px !important; }
+
+  /* "What Makes Us Better" & Stats Section */
+  .better-grid { grid-template-columns: 1fr !important; gap: 28px !important; text-align: center !important; }
+  .better-visual { height: 240px !important; border-radius: 18px !important; }
+  .better-features { grid-template-columns: 1fr !important; gap: 10px !important; text-align: left !important; }
+  .counter-row { grid-template-columns: 1fr !important; gap: 20px !important; padding: 22px 16px !important; border-radius: 18px !important; }
+  .count { font-size: 2.2rem !important; }
+
+  /* Lead Magnet eBook Section */
+  .ebook-card { grid-template-columns: 1fr !important; text-align: center !important; padding: 24px 16px !important; border-radius: 20px !important; gap: 22px !important; }
+  .ebook-cover { max-width: 200px !important; margin: 0 auto !important; }
+  .ebook-features-list { grid-template-columns: 1fr !important; gap: 8px !important; text-align: left !important; }
+
+  /* Lifestyle Solutions Section */
+  .solutions-wrap { grid-template-columns: 1fr !important; gap: 22px !important; }
+  .solutions-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
+  .solution-tile { padding: 18px 16px !important; border-radius: 16px !important; }
+
+  /* Process Section */
+  .process-list { margin-top: 22px !important; gap: 18px !important; }
+  .process-item { grid-template-columns: 44px 1fr !important; gap: 14px !important; text-align: left !important; }
+  .pi-num { width: 44px !important; height: 44px !important; font-size: 1rem !important; }
+  .process-line-track, .process-line-progress { left: 21px !important; }
+
+  /* Testimonials Section */
+  .testimonial-grid { grid-template-columns: 1fr !important; gap: 18px !important; }
+  .t-card { padding: 22px 16px !important; border-radius: 18px !important; }
+
+  /* Serving St. Louis Section */
+  .service-area-section { padding: 50px 0 !important; }
+  .service-head-wrap { margin-bottom: 24px !important; text-align: center !important; }
+  .service-head-wrap h2 { font-size: clamp(1.45rem, 6.2vw, 1.85rem) !important; }
+  .area-pills-wrap { gap: 8px !important; justify-content: center !important; }
+  .area-pill-item { padding: 9px 14px !important; font-size: 0.78rem !important; border-radius: 100px !important; gap: 6px !important; }
+  .area-pill-item svg { width: 14px !important; height: 14px !important; }
+  .service-photo-marquee { margin-top: 32px !important; }
+  .service-photo-card { width: 160px !important; height: 110px !important; border-radius: 14px !important; }
+  .service-photo-badge { font-size: 0.68rem !important; padding: 4px 8px !important; }
+
+  /* Video Gallery Section */
+  .gallery-section { padding: 50px 0 !important; }
+  .gallery-hero-badge { font-size: 0.64rem !important; padding: 7px 12px !important; line-height: 1.35 !important; border-radius: 100px !important; text-align: center !important; justify-content: center !important; width: 100% !important; }
+  .gallery-filter-wrap { gap: 6px !important; margin-top: 20px !important; justify-content: center !important; }
+  .gal-filter-btn { padding: 8px 14px !important; font-size: 0.74rem !important; border-radius: 100px !important; }
+  .video-gallery-grid { grid-template-columns: 1fr !important; gap: 20px !important; margin-top: 22px !important; }
+  .v-gal-card { height: 320px !important; border-radius: 20px !important; }
+  .v-gal-info { padding: 20px 16px !important; }
+  .v-gal-info h4 { font-size: 1.2rem !important; }
+  .v-badge { font-size: 0.65rem !important; padding: 5px 12px !important; top: 12px !important; left: 12px !important; }
+  .v-play-trigger { width: 50px !important; height: 50px !important; }
+
+  /* CTA Band & Lead Form */
+  .cta-band { padding: 50px 0 !important; }
+  .cta-grid { grid-template-columns: 1fr !important; gap: 28px !important; text-align: center !important; }
+  .cta-copy h2 { font-size: 1.55rem !important; }
+  .cta-copy p { font-size: 0.9rem !important; }
+  .lead-form-card { padding: 22px 16px !important; border-radius: 18px !important; text-align: left !important; }
+  .lead-form-card h3 { font-size: 1.22rem !important; }
+  .form-row { grid-template-columns: 1fr !important; gap: 12px !important; }
+  .form-group { margin-bottom: 14px !important; }
+  .form-control, select, input { font-size: 16px !important; padding: 12px 14px !important; border-radius: 10px !important; }
+  .btn-submit { padding: 14px !important; font-size: 0.82rem !important; }
+
+  /* Footer */
+  footer { padding: 50px 16px 24px !important; }
+  .footer-grid { grid-template-columns: 1fr !important; gap: 28px !important; border-bottom: 1px solid rgba(196,164,132,.15); padding-bottom: 30px !important; }
+  .footer-brand p.about { max-width: 100% !important; margin-top: 12px !important; }
+  .newsletter-form { flex-direction: column !important; border-radius: 16px !important; border: none !important; gap: 8px !important; background: transparent !important; }
+  .newsletter-form input { border: 1px solid rgba(196,164,132,.3) !important; border-radius: 100px !important; padding: 12px 16px !important; text-align: center !important; }
+  .newsletter-form button { border-radius: 100px !important; padding: 12px !important; width: 100% !important; }
+  .footer-bottom { flex-direction: column !important; text-align: center !important; gap: 14px !important; padding-top: 20px !important; }
+
+  /* Modals & Overlays */
+  .modal-box, .neighborhood-modal-box { width: 94vw !important; padding: 22px 16px !important; border-radius: 20px !important; max-height: 86vh !important; overflow-y: auto !important; }
+  .modal-close-btn, .neighborhood-modal-close { top: 10px !important; right: 10px !important; width: 34px !important; height: 34px !important; font-size: 1.1rem !important; }
+  .back-to-top { bottom: 16px !important; right: 16px !important; width: 40px !important; height: 40px !important; }
+}
+
+@media (max-width: 360px) {
+  .brand-text .b2 { display: none !important; }
+  .area-pill-item { padding: 7px 12px !important; font-size: 0.75rem !important; }
+  .v-gal-card { height: 300px !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Scroll Progress Bar -->
+<div class="scroll-progress-container">
+  <div class="scroll-progress-bar" id="progressBar"></div>
+</div>
+
+<!-- Floating Back to Top Button -->
+<a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+</a>
+
+<!-- ============================= NAVBAR ============================= -->
+<nav class="navbar" id="navbar">
+  <a href="#top" class="brand">
+    <span class="brand-mark">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="logoGoldNav" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F9EBCE" />
+            <stop offset="35%" stop-color="#D4AF37" />
+            <stop offset="75%" stop-color="#AA771C" />
+            <stop offset="100%" stop-color="#8C5C0F" />
+          </linearGradient>
+        </defs>
+        <!-- Crown Architectural Arch -->
+        <path d="M10 37 V22 C10 14.268 16.268 8 24 8 C31.732 8 38 14.268 38 22 V37" stroke="url(#logoGoldNav)" stroke-width="2.8" stroke-linecap="round"/>
+        <!-- Monogram 'A' Crest -->
+        <path d="M24 12 L14 36 H19 L24 23 L29 36 H34 L24 12 Z" fill="url(#logoGoldNav)"/>
+        <path d="M18.5 28.5 H29.5" stroke="#1C1917" stroke-width="2" stroke-linecap="round"/>
+        <!-- Apex Diamond Sparkle -->
+        <polygon points="24,4 26.5,8 24,12 21.5,8" fill="url(#logoGoldNav)"/>
+        <circle cx="10" cy="37" r="2.2" fill="url(#logoGoldNav)"/>
+        <circle cx="38" cy="37" r="2.2" fill="url(#logoGoldNav)"/>
+      </svg>
+    </span>
+    <span class="brand-text">
+      <span class="b1">Accolade</span>
+      <span class="b2">Kitchen &amp; Bath</span>
+    </span>
+  </a>
+
+  <ul class="nav-links">
+    <li class="active"><a href="#top">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#transformations">Transformations</a></li>
+    <li><a href="#solutions">Solutions</a></li>
+    <li><a href="#process">About</a></li>
+    <li><a href="#ebook">Free Guide</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <a class="nav-phone" href="tel:3149912284">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      (314) 991-2284
+    </a>
+    <a href="#contact" class="btn btn-primary" style="padding:12px 24px;">Book Consultation</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#top">Home</a>
+  <a href="#services">Services</a>
+  <a href="#transformations">Transformations</a>
+  <a href="#solutions">Solutions</a>
+  <a href="#process">About</a>
+  <a href="#ebook">Free Guide</a>
+  <a class="btn btn-primary drawer-cta" href="#contact">Book Consultation</a>
+</div>
+
+<!-- ============================= HERO ============================= -->
+<header class="hero" id="top">
+  <div class="hero-bg-glow" id="heroGlow"></div>
+  <div class="hero-grid">
+    <div class="hero-copy" id="heroCopy">
+      <span class="eyebrow gsap-hero-el">St. Louis · West County to Clayton</span>
+      <h1 class="gsap-hero-el">Does your living space<br>match <em>your lifestyle?</em></h1>
+      <p class="gsap-hero-el">Fall in love with your home again. We turn tired kitchens and baths into spaces you can't wait to walk into — with a concierge process that removes the guesswork and a team that shows up, every single day.</p>
+      <div class="hero-ctas gsap-hero-el">
+        <a href="#contact" class="btn btn-primary">Complimentary Consultation</a>
+        <a href="#ebook" class="btn btn-outline">Free Contractor Guide</a>
+      </div>
+      <div class="hero-trust gsap-hero-el">
+        <div><span class="num">20+</span><span class="lbl">Years in Business</span></div>
+        <div><span class="num">300+</span><span class="lbl">Happy Clients</span></div>
+        <div><span class="num">5.0★</span><span class="lbl">Client Rating</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual" id="heroVisual">
+      <div class="hv-badge" id="heroBadge">
+        <span class="ring"></span>
+        <span><b>300+ Families</b><br><span>Trust Accolade KB</span></span>
+      </div>
+      <div class="hv-main" id="heroMainImage">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80" alt="Custom luxury kitchen remodel">
+      </div>
+      <div class="hv-float" id="heroFloatCard">
+        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80" alt="Spa-inspired bathroom remodel">
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================= CARDS / ROOM TRANSFORMATIONS ============================= -->
+<section class="cards-section section-pad" id="services">
+  <div class="section-wrap">
+    <div class="section-head gsap-sec-head">
+      <span class="eyebrow">Room Transformations</span>
+      <h2>Custom remodeling, tailored to how you actually live</h2>
+      <p>Every project is designed around your household — high-end finishes, smart storage, and details that hold up to real life. Hover a card to explore.</p>
+    </div>
+
+    <div class="card-grid" id="cardGrid">
+      <div class="tilt-card gsap-card">
+        <div class="card-inner">
+          <div class="card-glow"></div>
+          <div class="card-media">
+            <span class="card-num">01</span>
+            <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80" alt="Custom kitchen remodel">
+          </div>
+          <div class="card-body">
+            <h3>Kitchens</h3>
+            <p>The heart of the home — reimagined with custom cabinetry, statement islands, and appliances built for how you cook and gather.</p>
+            <a href="#contact" class="card-link">Explore Kitchens
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tilt-card gsap-card">
+        <div class="card-inner">
+          <div class="card-glow"></div>
+          <div class="card-media">
+            <span class="card-num">02</span>
+            <img src="https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=800&q=80" alt="Custom bathroom remodel">
+          </div>
+          <div class="card-body">
+            <h3>Baths</h3>
+            <p>A private sanctuary — freestanding tubs, spa-grade tile, and layouts designed for calm, everyday luxury.</p>
+            <a href="#contact" class="card-link">Explore Baths
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tilt-card gsap-card">
+        <div class="card-inner">
+          <div class="card-glow"></div>
+          <div class="card-media">
+            <span class="card-num">03</span>
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Special home renovation projects">
+          </div>
+          <div class="card-body">
+            <h3>Special Projects</h3>
+            <p>Mudrooms, laundry suites, and lower-level living — thoughtful upgrades that make every corner of your home work harder.</p>
+            <a href="#contact" class="card-link">Explore Projects
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= INTERACTIVE BEFORE/AFTER SLIDER ============================= -->
+<section class="ba-section section-pad" id="transformations">
+  <div class="section-wrap">
+    <div class="section-head center gsap-sec-head">
+      <span class="eyebrow" style="justify-content:center;">See The Transformation</span>
+      <h2>Real St. Louis Remodel Transformation</h2>
+      <p>Drag the interactive slider left and right to compare the original 1990s kitchen with Accolade's custom luxury redesign.</p>
+    </div>
+
+    <div class="ba-container" id="baContainer">
+      <span class="ba-badge ba-badge-before">Original Space (Before)</span>
+      <span class="ba-badge ba-badge-after">Accolade Remodel (After)</span>
+      
+      <div class="ba-img ba-after">
+        <img src="images/kitchen_after.jpg" alt="Remodeled Luxury Kitchen After">
+      </div>
+      
+      <div class="ba-img ba-before" id="baBefore">
+        <img src="images/kitchen_before.jpg" id="baBeforeImg" alt="Outdated Oak Kitchen Before">
+      </div>
+
+      <div class="ba-handle" id="baHandle">
+        <div class="ba-handle-btn">↔</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= WHAT MAKES US BETTER ============================= -->
+<section class="better-section section-pad" id="betterSection">
+  <div class="blueprint-bg" id="blueprintBg"></div>
+  <div class="section-wrap">
+    <div class="better-grid">
+      <div class="better-media" id="betterMedia">
+        <div class="arch-frame">
+          <img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?auto=format&fit=crop&w=800&q=80" alt="Richard Terry, owner of Accolade Kitchen & Bath">
+        </div>
+        <div class="chip" id="betterChip"><b>On-Site</b><span>Every single day, by owner Richard Terry</span></div>
+      </div>
+
+      <div class="better-copy" id="betterCopy">
+        <span class="eyebrow">What Makes Us Better</span>
+        <h2>Unmatched luxury, without the usual renovation headaches</h2>
+        <p>We turn your vision into a plan, and the plan into reality — with a skilled, organized team and step-by-step communication that keeps you in charge from day one to final walkthrough.</p>
+
+        <div class="better-features">
+          <div class="bf-item">
+            <span class="bf-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></span>
+            <div><h4>Owner On-Site Daily</h4><p>Richard Terry personally oversees every project.</p></div>
+          </div>
+          <div class="bf-item">
+            <span class="bf-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+            <div><h4>Clear Communication</h4><p>Step-by-step updates that remove doubt and confusion.</p></div>
+          </div>
+          <div class="bf-item">
+            <span class="bf-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span>
+            <div><h4>Concierge Shopping</h4><p>Trade discounts up to 12% on major appliances.</p></div>
+          </div>
+          <div class="bf-item">
+            <span class="bf-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"/></svg></span>
+            <div><h4>Skilled &amp; Reliable</h4><p>An organized team that protects your home throughout.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="counter-row" id="counterRow">
+      <div class="counter-item"><span class="count" data-target="20" data-suffix="+">0</span><span class="lbl">Years In Business</span></div>
+      <div class="counter-item"><span class="count" data-target="300" data-suffix="+">0</span><span class="lbl">Happy Clients</span></div>
+      <div class="counter-item"><span class="count" data-target="16" data-suffix="+">0</span><span class="lbl">Name Brand Vendors</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FREE EBOOK LEAD MAGNET ============================= -->
+<section class="ebook-section section-pad" id="ebook">
+  <div class="section-wrap">
+    <div class="ebook-card gsap-sec-head">
+      <div class="ebook-cover">
+        <span class="ebook-badge-tag">Free Guide</span>
+        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80" alt="Book: How to Find the Right Contractor by Richard Terry" class="ebook-cover-img">
+      </div>
+      <div class="ebook-copy">
+        <span class="eyebrow">Essential Homeowner Guide</span>
+        <h3>How to Find the Right Contractor</h3>
+        <p>Written by Accolade KB owner <b>Richard Terry</b>. Learn the 9 essential questions every homeowner in St. Louis must ask before signing a contract or starting a remodel.</p>
+
+        <div class="ebook-features-list">
+          <div class="ef-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Avoid costly budget overruns</div>
+          <div class="ef-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Key licensing &amp; insurance checks</div>
+          <div class="ef-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> How to guarantee daily cleanup</div>
+          <div class="ef-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Concierge appliance savings tips</div>
+        </div>
+
+        <a href="#contact" class="btn btn-primary">Download Free E-Book (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= TRUSTED VENDORS ============================= -->
+<section class="vendors-section" id="vendorsSection">
+  <div class="section-wrap">
+    <div class="section-head center gsap-sec-head">
+      <span class="eyebrow" style="justify-content:center;">Our Trusted Vendors</span>
+      <h2>Backed by the industry's finest names</h2>
+    </div>
+  </div>
+
+  <div class="marquee-track">
+    <div class="marquee-row" id="marqueeLeft">
+      <div class="vendor-chip"><span class="dot"></span>Dura Supreme Cabinetry</div>
+      <div class="vendor-chip"><span class="dot"></span>Hallmark Stone</div>
+      <div class="vendor-chip"><span class="dot"></span>Kohler</div>
+      <div class="vendor-chip"><span class="dot"></span>JSI Cabinetry</div>
+      <div class="vendor-chip"><span class="dot"></span>The Tile Shop</div>
+      <div class="vendor-chip"><span class="dot"></span>Haefele</div>
+      <div class="vendor-chip"><span class="dot"></span>Metro Lighting</div>
+      <div class="vendor-chip"><span class="dot"></span>Dura Supreme Cabinetry</div>
+      <div class="vendor-chip"><span class="dot"></span>Hallmark Stone</div>
+      <div class="vendor-chip"><span class="dot"></span>Kohler</div>
+    </div>
+  </div>
+  <div class="marquee-track">
+    <div class="marquee-row" id="marqueeRight">
+      <div class="vendor-chip"><span class="dot"></span>DAL Tile</div>
+      <div class="vendor-chip"><span class="dot"></span>Warmly Yours</div>
+      <div class="vendor-chip"><span class="dot"></span>Riad Tile</div>
+      <div class="vendor-chip"><span class="dot"></span>MSI Surfaces</div>
+      <div class="vendor-chip"><span class="dot"></span>Café Countertops</div>
+      <div class="vendor-chip"><span class="dot"></span>Bain Ultra</div>
+      <div class="vendor-chip"><span class="dot"></span>Top Knobs</div>
+      <div class="vendor-chip"><span class="dot"></span>DAL Tile</div>
+      <div class="vendor-chip"><span class="dot"></span>Warmly Yours</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= LIFESTYLE SOLUTIONS ============================= -->
+<section class="section-pad" id="solutions">
+  <div class="section-wrap">
+    <div class="section-head gsap-sec-head">
+      <span class="eyebrow">Lifestyle Solutions</span>
+      <h2>Elevate your daily routine with function and comfort</h2>
+      <p>Every remodel balances beauty with the way you actually live day to day.</p>
+    </div>
+
+    <div class="solutions-wrap">
+      <div class="solutions-media" id="solutionsMedia">
+        <div class="arch-frame">
+          <img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=900&q=80" alt="Organized kitchen storage and lifestyle-driven design">
+        </div>
+        <span class="sm-badge" id="solutionsBadge">Designed Around You</span>
+      </div>
+
+      <div class="solutions-grid" id="solutionsGrid">
+        <div class="solution-tile gsap-sol-tile">
+          <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
+          <h4>Maximize Space</h4>
+          <p>Improved storage solutions that optimize every inch and reduce clutter.</p>
+        </div>
+        <div class="solution-tile gsap-sol-tile">
+          <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3v4M8 3v4"/></svg></span>
+          <h4>Smart Home</h4>
+          <p>Innovative systems and water-saving features that enhance daily life.</p>
+        </div>
+        <div class="solution-tile gsap-sol-tile">
+          <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 11-14h-7z"/></svg></span>
+          <h4>Energy Savings</h4>
+          <p>Efficient appliances and lighting that lower costs and impact.</p>
+        </div>
+        <div class="solution-tile gsap-sol-tile">
+          <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v6M6 21l3-8h6l3 8M9 13l-3 2M15 13l3 2"/></svg></span>
+          <h4>Accessibility</h4>
+          <p>Thoughtful modifications for mobility, comfort, and independence.</p>
+        </div>
+        <div class="solution-tile gsap-sol-tile">
+          <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l7.5 7.5 7.5-7.5a5 5 0 0 0-7.5-6.5 5 5 0 0 0-7.5 6.5z"/></svg></span>
+          <h4>Kid &amp; Pet Friendly</h4>
+          <p>Durable countertops and flooring built to handle real life.</p>
+        </div>
+        <div class="solution-tile gsap-sol-tile">
+          <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></span>
+          <h4>Luxury Upgrades</h4>
+          <p>Personalized finishes that match your taste, down to the details.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= PROCESS ============================= -->
+<section class="process-section section-pad" id="process">
+  <div class="section-wrap">
+    <div class="section-head gsap-sec-head">
+      <span class="eyebrow">Our Process</span>
+      <h2>The most amazing client experience</h2>
+      <p>Finally, a remodeling partner that delivers your dream, elevates your lifestyle, and handles the hassles along the way.</p>
+    </div>
+
+    <div class="process-list" id="processList">
+      <div class="process-line-track"></div>
+      <div class="process-line-progress" id="processProgress"></div>
+
+      <div class="process-item gsap-proc-item">
+        <div class="pi-num">01</div>
+        <div class="pi-body">
+          <h3>Consult &amp; Connect</h3>
+          <p>We begin with a consultation to understand your vision and needs — establishing a personal connection so expectations are exceeded, not just met.</p>
+        </div>
+      </div>
+      <div class="process-item gsap-proc-item">
+        <div class="pi-num">02</div>
+        <div class="pi-body">
+          <h3>Design &amp; Deliver</h3>
+          <p>We share the design, welcome your feedback, and give you a realistic timeframe. Our Concierge Service shops alongside you — with savings up to 12% on major appliances.</p>
+        </div>
+      </div>
+      <div class="process-item gsap-proc-item">
+        <div class="pi-num">03</div>
+        <div class="pi-body">
+          <h3>Remodel &amp; Renew</h3>
+          <p>A skilled, organized team protects your home during construction, cleans every day before leaving, and oversees your project until it's truly done.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= TESTIMONIALS ============================= -->
+<section class="section-pad" style="background:var(--cream-deep);" id="testimonials">
+  <div class="section-wrap">
+    <div class="section-head center gsap-sec-head">
+      <span class="eyebrow" style="justify-content:center;">★★★★★ Rated 5 out of 5</span>
+      <h2>What our customers are saying</h2>
+    </div>
+
+    <div class="testimonial-grid" id="testimonialGrid">
+      <div class="t-card gsap-t-card">
+        <div class="t-quote">"</div>
+        <div class="t-stars">★★★★★</div>
+        <p>Now every single morning when I make my coffee, I feel joy. The beauty and functionality of my new kitchen provides real peace — and something beautiful to share when we entertain.</p>
+        <div class="t-person"><span class="t-avatar">A</span><div><b>Alexandria B.</b><span>Kitchen Remodel</span></div></div>
+      </div>
+      <div class="t-card gsap-t-card">
+        <div class="t-quote">"</div>
+        <div class="t-stars">★★★★★</div>
+        <p>Richard was great to work with from consultation through completion. He worked within our budget and helped us select tile and fixtures that are both beautiful and functional.</p>
+        <div class="t-person"><span class="t-avatar">S</span><div><b>Sandifer</b><span>Master Bath Remodel</span></div></div>
+      </div>
+      <div class="t-card gsap-t-card">
+        <div class="t-quote">"</div>
+        <div class="t-stars">★★★★★</div>
+        <p>We can't thank you enough for the work, time, and vision invested to transform our home. You've been pivotal in making our house a home.</p>
+        <div class="t-person"><span class="t-avatar">KR</span><div><b>Kate &amp; Ryan</b><span>Whole Home Remodel</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= ST. LOUIS SERVICE AREA (HIGH-ELEGANCE REDESIGN) ============================= -->
+<section class="service-area-section" id="serviceAreaSection">
+  <div class="section-wrap">
+    <div class="service-head-wrap gsap-sec-head">
+      <span class="eyebrow">St. Louis Metro Premier Neighborhoods</span>
+      <h2>Serving St. Louis — <em>From West County to Clayton</em></h2>
+      <p>Complimentary in-home consultations and concierge luxury remodeling across St. Louis's finest communities.</p>
+    </div>
+
+    <!-- Interactive Glassmorphic City Pills -->
+    <div class="area-pills-wrap gsap-sec-head" id="areaPillsWrap">
+      <div class="area-pill-item" data-area="Ballwin" data-count="32" data-rating="5.0"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>Ballwin</span></div>
+      <div class="area-pill-item" data-area="Chesterfield" data-count="45" data-rating="5.0"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>Chesterfield</span></div>
+      <div class="area-pill-item" data-area="Clayton" data-count="58" data-rating="5.0"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>Clayton</span></div>
+      <div class="area-pill-item" data-area="Creve Coeur" data-count="38" data-rating="5.0"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>Creve Coeur</span></div>
+      <div class="area-pill-item" data-area="Des Peres" data-count="27" data-rating="5.0"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>Des Peres</span></div>
+      <div class="area-pill-item" data-area="Ellisville" data-count="24" data-rating="5.0"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>Ellisville</span></div>
+      <div class="area-pill-item" data-area="Frontenac" data-count="41" data-rating="5.0"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>Frontenac</span></div>
+      <div class="area-pill-item" data-area="Kirkwood" data-count="52" data-rating="5.0"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>Kirkwood</span></div>
+      <div class="area-pill-item" data-area="Ladue" data-count="64" data-rating="5.0"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>Ladue</span></div>
+      <div class="area-pill-item" data-area="Town &amp; Country" data-count="49" data-rating="5.0"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>Town &amp; Country</span></div>
+      <div class="area-pill-item" data-area="Webster Groves" data-count="36" data-rating="5.0"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>Webster Groves</span></div>
+      <div class="area-pill-item" data-area="Wildwood" data-count="29" data-rating="5.0"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>Wildwood</span></div>
+    </div>
+
+    <!-- Integrated Continuous Photo Strip Marquee -->
+    <div class="service-photo-marquee">
+      <div class="service-photo-track">
+        <div class="service-photo-card"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Ladue Kitchen"><div class="service-photo-badge">Ladue Kitchen Suite</div></div>
+        <div class="service-photo-card"><img src="https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=600&q=80" alt="Clayton Bath"><div class="service-photo-badge">Clayton Master Spa Bath</div></div>
+        <div class="service-photo-card"><img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80" alt="Frontenac Kitchen"><div class="service-photo-badge">Frontenac Culinary Hub</div></div>
+        <div class="service-photo-card"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=600&q=80" alt="Town & Country Spa"><div class="service-photo-badge">Town &amp; Country Bath</div></div>
+        <div class="service-photo-card"><img src="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=600&q=80" alt="Chesterfield Kitchen"><div class="service-photo-badge">Chesterfield Custom Cabinetry</div></div>
+        <div class="service-photo-card"><img src="https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?auto=format&fit=crop&w=600&q=80" alt="Kirkwood Living Bar"><div class="service-photo-badge">Kirkwood Wet Bar Suite</div></div>
+        <!-- Duplicated for Infinite Loop -->
+        <div class="service-photo-card"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Ladue Kitchen"><div class="service-photo-badge">Ladue Kitchen Suite</div></div>
+        <div class="service-photo-card"><img src="https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=600&q=80" alt="Clayton Bath"><div class="service-photo-badge">Clayton Master Spa Bath</div></div>
+        <div class="service-photo-card"><img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80" alt="Frontenac Kitchen"><div class="service-photo-badge">Frontenac Culinary Hub</div></div>
+        <div class="service-photo-card"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=600&q=80" alt="Town & Country Spa"><div class="service-photo-badge">Town &amp; Country Bath</div></div>
+        <div class="service-photo-card"><img src="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=600&q=80" alt="Chesterfield Kitchen"><div class="service-photo-badge">Chesterfield Custom Cabinetry</div></div>
+        <div class="service-photo-card"><img src="https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?auto=format&fit=crop&w=600&q=80" alt="Kirkwood Living Bar"><div class="service-photo-badge">Kirkwood Wet Bar Suite</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Neighborhood Detail Interactive Modal -->
+<div class="neighborhood-modal" id="neighborhoodModal">
+  <div class="neighborhood-modal-box">
+    <div class="neighborhood-modal-close" id="neighborhoodModalClose">✕</div>
+    <span class="eyebrow" style="color:var(--taupe);">Neighborhood Focus</span>
+    <h3 id="nModalTitle" style="font-family:var(--font-display); font-size:1.8rem; color:#FFF; margin-top:8px;">Ladue, MO</h3>
+    <p id="nModalDesc" style="color:#D4C9BD; margin-top:12px; line-height:1.6;">Accolade Kitchen &amp; Bath has completed 64+ luxury kitchen and master bath transformations in Ladue.</p>
+    <div style="display:flex; gap:20px; margin-top:24px; padding-top:20px; border-top:1px solid rgba(196,164,132,0.25);">
+      <div><strong style="font-size:1.4rem; color:var(--taupe); font-family:var(--font-display);" id="nModalStat">64+</strong><div style="font-size:0.75rem; color:#A8A096;">Projects Completed</div></div>
+      <div><strong style="font-size:1.4rem; color:var(--taupe); font-family:var(--font-display);">5.0 ★</strong><div style="font-size:0.75rem; color:#A8A096;">Average Client Rating</div></div>
+      <div><strong style="font-size:1.4rem; color:var(--taupe); font-family:var(--font-display);">On-Site</strong><div style="font-size:0.75rem; color:#A8A096;">Owner Supervised Daily</div></div>
+    </div>
+    <div style="margin-top:28px;">
+      <a href="#contact" class="btn btn-primary" onclick="document.getElementById('neighborhoodModal').classList.remove('active');" style="width:100%;">Book Consultation in <span id="nModalBtnCity">Ladue</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= HIGH-VISIBILITY VIDEO HOVER GALLERY ============================= -->
+<section class="gallery-section section-pad" id="gallery">
+  <div class="section-wrap">
+    <div class="section-head center gsap-sec-head">
+      <div class="gallery-hero-badge">
+        <span class="badge-pulse"></span> 🎥 PLACE CURSOR ON ANY IMAGE TO PLAY LIVE WORKFLOW VIDEO
+      </div>
+      <h2>Walkthrough Our Transformations</h2>
+      <p>Hover your cursor over any thumbnail below to instantly stream an HD video preview of that remodel project, or click to launch full specs and walkthrough.</p>
+
+      <!-- Category Filter Controls -->
+      <div class="gallery-filter-wrap">
+        <button class="gal-filter-btn active" data-filter="all">All Remodels</button>
+        <button class="gal-filter-btn" data-filter="kitchen">Kitchen Suites</button>
+        <button class="gal-filter-btn" data-filter="bath">Spa Master Baths</button>
+        <button class="gal-filter-btn" data-filter="special">Special &amp; Living</button>
+      </div>
+    </div>
+
+    <!-- Video Cards Grid -->
+    <div class="video-gallery-grid" id="videoGalleryGrid">
+      
+      <!-- Card 1 (Kitchen) -->
+      <div class="v-gal-card gsap-card" data-category="kitchen" data-video="https://videos.pexels.com/video-files/7578552/7578552-hd_1920_1080_30fps.mp4" data-title="Clayton Estate Kitchen Suite" data-desc="Complete custom walnut cabinetry, white quartz waterfall island, marble backsplash, and Sub-Zero luxury appliances.">
+        <div class="v-badge">
+          <span class="v-badge-dot"></span>
+          <span class="v-badge-txt">Hover to Play Video</span>
+          <div class="v-eq-bar"><span></span><span></span><span></span></div>
+        </div>
+        <div class="v-play-trigger"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Clayton Kitchen Remodel" class="v-gal-thumb">
+        <video class="v-gal-video" muted loop playsinline preload="auto">
+          <source src="https://videos.pexels.com/video-files/7578552/7578552-hd_1920_1080_30fps.mp4" type="video/mp4">
+        </video>
+        <div class="v-card-progress"></div>
+        <div class="v-gal-info">
+          <span class="eyebrow" style="color:var(--taupe);">Clayton, MO · Chef Kitchen</span>
+          <h4>Clayton Estate Kitchen Suite</h4>
+          <p>Cursor hover streams video preview ➔</p>
+        </div>
+      </div>
+
+      <!-- Card 2 (Bath) -->
+      <div class="v-gal-card gsap-card" data-category="bath" data-video="https://videos.pexels.com/video-files/7578546/7578546-hd_1920_1080_30fps.mp4" data-title="Ladue Spa Master Bath Sanctuary" data-desc="Freestanding soaking tub, floor-to-ceiling porcelain slab tiles, dual brass vanity fixtures, and radiant heated floors.">
+        <div class="v-badge">
+          <span class="v-badge-dot"></span>
+          <span class="v-badge-txt">Hover to Play Video</span>
+          <div class="v-eq-bar"><span></span><span></span><span></span></div>
+        </div>
+        <div class="v-play-trigger"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <img src="https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=800&q=80" alt="Ladue Master Bath Remodel" class="v-gal-thumb">
+        <video class="v-gal-video" muted loop playsinline preload="auto">
+          <source src="https://videos.pexels.com/video-files/7578546/7578546-hd_1920_1080_30fps.mp4" type="video/mp4">
+        </video>
+        <div class="v-card-progress"></div>
+        <div class="v-gal-info">
+          <span class="eyebrow" style="color:var(--taupe);">Ladue, MO · Master Spa Bath</span>
+          <h4>Ladue Spa Master Suite</h4>
+          <p>Cursor hover streams video preview ➔</p>
+        </div>
+      </div>
+
+      <!-- Card 3 (Kitchen) -->
+      <div class="v-gal-card gsap-card" data-category="kitchen" data-video="https://videos.pexels.com/video-files/7578550/7578550-hd_1920_1080_30fps.mp4" data-title="Frontenac Open-Concept Culinary Hub" data-desc="Reconfigured load-bearing layout into an airy open-concept chef kitchen with dual prep sinks and custom pantry walk-in.">
+        <div class="v-badge">
+          <span class="v-badge-dot"></span>
+          <span class="v-badge-txt">Hover to Play Video</span>
+          <div class="v-eq-bar"><span></span><span></span><span></span></div>
+        </div>
+        <div class="v-play-trigger"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80" alt="Frontenac Kitchen Remodel" class="v-gal-thumb">
+        <video class="v-gal-video" muted loop playsinline preload="auto">
+          <source src="https://videos.pexels.com/video-files/7578550/7578550-hd_1920_1080_30fps.mp4" type="video/mp4">
+        </video>
+        <div class="v-card-progress"></div>
+        <div class="v-gal-info">
+          <span class="eyebrow" style="color:var(--taupe);">Frontenac, MO · Open-Concept</span>
+          <h4>Frontenac Culinary Hub</h4>
+          <p>Cursor hover streams video preview ➔</p>
+        </div>
+      </div>
+
+      <!-- Card 4 (Bath) -->
+      <div class="v-gal-card gsap-card" data-category="bath" data-video="https://videos.pexels.com/video-files/7578548/7578548-hd_1920_1080_30fps.mp4" data-title="Town & Country Spa Bath Renewal" data-desc="Frameless glass steam shower, rainhead spray system, custom floating oak double vanity, and smart lighting controls.">
+        <div class="v-badge">
+          <span class="v-badge-dot"></span>
+          <span class="v-badge-txt">Hover to Play Video</span>
+          <div class="v-eq-bar"><span></span><span></span><span></span></div>
+        </div>
+        <div class="v-play-trigger"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=800&q=80" alt="Town & Country Bath Remodel" class="v-gal-thumb">
+        <video class="v-gal-video" muted loop playsinline preload="auto">
+          <source src="https://videos.pexels.com/video-files/7578548/7578548-hd_1920_1080_30fps.mp4" type="video/mp4">
+        </video>
+        <div class="v-card-progress"></div>
+        <div class="v-gal-info">
+          <span class="eyebrow" style="color:var(--taupe);">Town &amp; Country · Steam Shower Bath</span>
+          <h4>Town &amp; Country Spa Renewal</h4>
+          <p>Cursor hover streams video preview ➔</p>
+        </div>
+      </div>
+
+      <!-- Card 5 (Kitchen) -->
+      <div class="v-gal-card gsap-card" data-category="kitchen" data-video="https://videos.pexels.com/video-files/7578554/7578554-hd_1920_1080_30fps.mp4" data-title="Chesterfield Contemporary Kitchen" data-desc="Handcrafted dura-supreme inset cabinetry, brass pendant lighting, custom coffee station bar, and hidden trash pullouts.">
+        <div class="v-badge">
+          <span class="v-badge-dot"></span>
+          <span class="v-badge-txt">Hover to Play Video</span>
+          <div class="v-eq-bar"><span></span><span></span><span></span></div>
+        </div>
+        <div class="v-play-trigger"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <img src="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=800&q=80" alt="Chesterfield Kitchen Remodel" class="v-gal-thumb">
+        <video class="v-gal-video" muted loop playsinline preload="auto">
+          <source src="https://videos.pexels.com/video-files/7578554/7578554-hd_1920_1080_30fps.mp4" type="video/mp4">
+        </video>
+        <div class="v-card-progress"></div>
+        <div class="v-gal-info">
+          <span class="eyebrow" style="color:var(--taupe);">Chesterfield, MO · Modern Kitchen</span>
+          <h4>Chesterfield Contemporary</h4>
+          <p>Cursor hover streams video preview ➔</p>
+        </div>
+      </div>
+
+      <!-- Card 6 (Special) -->
+      <div class="v-gal-card gsap-card" data-category="special" data-video="https://videos.pexels.com/video-files/7578544/7578544-hd_1920_1080_30fps.mp4" data-title="Kirkwood Whole-Home Living & Bar" data-desc="Custom mudroom cubbies, laundry suite storage, and lower-level wet bar with quartz counters and wine refrigeration.">
+        <div class="v-badge">
+          <span class="v-badge-dot"></span>
+          <span class="v-badge-txt">Hover to Play Video</span>
+          <div class="v-eq-bar"><span></span><span></span><span></span></div>
+        </div>
+        <div class="v-play-trigger"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <img src="https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?auto=format&fit=crop&w=800&q=80" alt="Kirkwood Special Project" class="v-gal-thumb">
+        <video class="v-gal-video" muted loop playsinline preload="auto">
+          <source src="https://videos.pexels.com/video-files/7578544/7578544-hd_1920_1080_30fps.mp4" type="video/mp4">
+        </video>
+        <div class="v-card-progress"></div>
+        <div class="v-gal-info">
+          <span class="eyebrow" style="color:var(--taupe);">Kirkwood, MO · Special Project</span>
+          <h4>Kirkwood Living &amp; Bar Suite</h4>
+          <p>Cursor hover streams video preview ➔</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FULLSCREEN VIDEO MODAL ============================= -->
+<div class="video-modal" id="videoModal">
+  <div class="modal-box">
+    <div class="modal-close-btn" id="modalCloseBtn">✕</div>
+    <video class="modal-video-player" id="modalVideoPlayer" controls playsinline>
+      <source src="" type="video/mp4">
+    </video>
+    <div class="modal-video-body">
+      <h3 id="modalTitle" style="font-family:var(--font-display); font-size:1.6rem; color:var(--white);">Project Walkthrough</h3>
+      <p id="modalDesc" style="color:#C9C1B8; margin-top:8px; line-height:1.6;">Full video walkthrough of the complete remodel transformation.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= CTA BAND & LEAD FORM ============================= -->
+<section class="cta-band" id="contact">
+  <div class="cta-grid">
+    <div class="cta-copy">
+      <span class="eyebrow" style="color:var(--taupe);">Be–You–Nique</span>
+      <h2>Why settle for a home that doesn't reflect who you are?</h2>
+      <p>Schedule your complimentary consultation to discuss your vision, explore luxury material samples, and receive a transparent project timeline.</p>
+      
+      <div style="display:flex; gap:20px; align-items:center; margin-top:20px;">
+        <div style="font-family:var(--font-display); font-size:1.8rem; color:var(--taupe);">☎ (314) 991-2284</div>
+      </div>
+    </div>
+
+    <div class="lead-form-card">
+      <h3>Book Complimentary Consultation</h3>
+      <p>Fill out the form below and owner Richard Terry will reach out within 24 hours.</p>
+      
+      <form onsubmit="event.preventDefault(); alert('Thank you! We have received your request and will contact you within 24 hours.');">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" class="form-control" placeholder="Jane Smith" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" class="form-control" placeholder="(314) 000-0000" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" class="form-control" placeholder="jane@example.com" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Project Type</label>
+            <select class="form-control">
+              <option>Kitchen Remodel</option>
+              <option>Master Bath Remodel</option>
+              <option>Full Home / Special Project</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>St. Louis Neighborhood</label>
+            <input type="text" class="form-control" placeholder="e.g. Clayton">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-submit">Request Free Consultation</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FOOTER ============================= -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#top" class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoGoldFoot" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F9EBCE" />
+                <stop offset="35%" stop-color="#D4AF37" />
+                <stop offset="75%" stop-color="#AA771C" />
+                <stop offset="100%" stop-color="#8C5C0F" />
+              </linearGradient>
+            </defs>
+            <path d="M10 37 V22 C10 14.268 16.268 8 24 8 C31.732 8 38 14.268 38 22 V37" stroke="url(#logoGoldFoot)" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M24 12 L14 36 H19 L24 23 L29 36 H34 L24 12 Z" fill="url(#logoGoldFoot)"/>
+            <path d="M18.5 28.5 H29.5" stroke="#1C1917" stroke-width="2" stroke-linecap="round"/>
+            <polygon points="24,4 26.5,8 24,12 21.5,8" fill="url(#logoGoldFoot)"/>
+            <circle cx="10" cy="37" r="2.2" fill="url(#logoGoldFoot)"/>
+            <circle cx="38" cy="37" r="2.2" fill="url(#logoGoldFoot)"/>
+          </svg>
+        </span>
+        <span class="brand-text"><span class="b1">Accolade</span><span class="b2">Kitchen &amp; Bath</span></span>
+      </a>
+      <p class="about">Kitchen and bath remodels in St. Louis, Missouri — from West County to Clayton.</p>
+      <div class="footer-badge">🎖 Veteran-Owned Business</div>
+    </div>
+
+    <div>
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#solutions">Lifestyle Solutions</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#ebook">Free Contractor Guide</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:3149912284">(314) 991-2284</a></li>
+        <li><a href="#contact">Request a Consultation</a></li>
+        <li><a href="#">Mon – Fri, 9am – 5pm</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h5>Newsletter</h5>
+      <p style="font-size:.85rem; color:#B8AFA6;">Sign up for weekly news and remodeling inspiration.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Your email">
+        <button>Join</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 Accolade Kitchen &amp; Bath — Concept Redesign. All Rights Reserved.</p>
+    <div class="socials">
+      <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+      <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V8h4v1.5A5 5 0 0 1 16 8z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================= SCRIPTS: GSAP 3 + LENIS SMOOTH SCROLL ============================= -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Register GSAP Plugins & Set Defaults
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.defaults({ force3D: true, ease: "power3.out" });
+
+  // 2. Initialize Lenis Smooth Scroll
+  const lenis = new Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true
+  });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+
+  // Smooth Anchor Links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      const targetEl = document.querySelector(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        lenis.scrollTo(targetEl, { offset: -60 });
+      }
+    });
+  });
+
+  // 3. Navbar & Progress Bar
+  const navbar = document.getElementById('navbar');
+  const progressBar = document.getElementById('progressBar');
+  const backToTop = document.getElementById('backToTop');
+  let lastScrollY = 0;
+
+  lenis.on('scroll', (e) => {
+    const scrollY = e.scroll;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = Math.min(100, Math.max(0, (scrollY / maxScroll) * 100));
+    progressBar.style.width = progress + '%';
+
+    if (scrollY > 60) {
+      navbar.classList.add('scrolled');
+      backToTop.classList.add('visible');
+    } else {
+      navbar.classList.remove('scrolled');
+      backToTop.classList.remove('visible');
+    }
+
+    if (scrollY > 300 && scrollY > lastScrollY + 8) {
+      navbar.classList.add('nav-hidden');
+    } else if (scrollY < lastScrollY - 8 || scrollY < 100) {
+      navbar.classList.remove('nav-hidden');
+    }
+    lastScrollY = scrollY;
+  });
+
+  // 4. Mobile Drawer
+  const hamburger = document.getElementById('hamburger');
+  const drawer = document.getElementById('mobileDrawer');
+  const overlay = document.getElementById('drawerOverlay');
+
+  function toggleDrawer(){
+    const isOpen = hamburger.classList.toggle('open');
+    drawer.classList.toggle('open');
+    overlay.classList.toggle('open');
+    if (isOpen) lenis.stop(); else lenis.start();
+  }
+  hamburger.addEventListener('click', toggleDrawer);
+  overlay.addEventListener('click', toggleDrawer);
+  drawer.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => { if (hamburger.classList.contains('open')) toggleDrawer(); });
+  });
+
+  // 5. Interactive Before/After Drag Slider
+  const container = document.getElementById('baContainer');
+  const beforeImg = document.getElementById('baBefore');
+  const beforeInnerImg = document.getElementById('baBeforeImg');
+  const handle = document.getElementById('baHandle');
+  let isDragging = false;
+
+  function syncImageWidth() {
+    if (container && beforeInnerImg) {
+      beforeInnerImg.style.width = container.offsetWidth + 'px';
+    }
+  }
+  syncImageWidth();
+  window.addEventListener('resize', syncImageWidth);
+
+  function updateSliderPosition(x) {
+    const rect = container.getBoundingClientRect();
+    let pos = ((x - rect.left) / rect.width) * 100;
+    if (pos < 0) pos = 0;
+    if (pos > 100) pos = 100;
+    beforeImg.style.width = pos + '%';
+    handle.style.left = pos + '%';
+  }
+
+  container.addEventListener('mousedown', (e) => { isDragging = true; updateSliderPosition(e.clientX); });
+  window.addEventListener('mousemove', (e) => { if (isDragging) updateSliderPosition(e.clientX); });
+  window.addEventListener('mouseup', () => isDragging = false);
+
+  container.addEventListener('touchstart', (e) => { isDragging = true; updateSliderPosition(e.touches[0].clientX); });
+  window.addEventListener('touchmove', (e) => { if (isDragging) updateSliderPosition(e.touches[0].clientX); });
+  window.addEventListener('touchend', () => isDragging = false);
+
+  // 6. GSAP Animations
+  gsap.from(".gsap-hero-el", { y: 40, opacity: 0, duration: 1.1, stagger: 0.15, ease: "power4.out" });
+  gsap.from("#heroMainImage", { scale: 1.25, opacity: 0, duration: 1.4, ease: "power3.out" });
+
+  gsap.to("#heroCopy", { y: -50, opacity: 0.7, scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  gsap.to("#heroMainImage img", { scale: 1.25, y: 30, scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+
+  gsap.utils.toArray(".gsap-sec-head").forEach(head => {
+    gsap.from(head.children, { y: 40, opacity: 0, duration: 0.9, stagger: 0.15, scrollTrigger: { trigger: head, start: "top 85%", toggleActions: "play none none reverse" } });
+  });
+
+  gsap.from(".gsap-card", { y: 80, opacity: 0, scale: 0.94, duration: 1.1, stagger: 0.2, scrollTrigger: { trigger: "#cardGrid", start: "top 80%", toggleActions: "play none none reverse" } });
+
+  // 3D Tilt Cards
+  document.querySelectorAll('.tilt-card').forEach(card => {
+    const inner = card.querySelector('.card-inner');
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const rx = (((e.clientY - r.top) / r.height) - 0.5) * -16;
+      const ry = (((e.clientX - r.left) / r.width) - 0.5) * 16;
+      gsap.to(inner, { rotateX: rx, rotateY: ry, scale: 1.02, duration: 0.3 });
+    });
+    card.addEventListener('mouseleave', () => gsap.to(inner, { rotateX: 0, rotateY: 0, scale: 1, duration: 0.6 }));
+  });
+
+  // Counter Row
+  document.querySelectorAll('.count').forEach(c => {
+    const targetVal = parseInt(c.getAttribute('data-target'), 10);
+    const suffix = c.getAttribute('data-suffix') || '';
+    gsap.to(c, {
+      innerText: targetVal,
+      duration: 2,
+      snap: { innerText: 1 },
+      scrollTrigger: { trigger: "#counterRow", start: "top 85%", toggleActions: "play none none reverse" },
+      onUpdate: function() { c.innerText = Math.ceil(this.targets()[0].innerText) + suffix; }
+    });
+  });
+
+  // Process Progress Bar
+  const processProgress = document.getElementById('processProgress');
+  gsap.to(processProgress, { height: "100%", ease: "none", scrollTrigger: { trigger: "#processList", start: "top 70%", end: "bottom 70%", scrub: true } });
+
+  gsap.utils.toArray(".gsap-proc-item").forEach(item => {
+    gsap.to(item, {
+      y: 0, opacity: 1, duration: 0.8,
+      scrollTrigger: {
+        trigger: item, start: "top 75%",
+        onEnter: () => item.classList.add('active'),
+        onLeaveBack: () => item.classList.remove('active'),
+        toggleActions: "play none none reverse"
+      }
+    });
+  });
+
+  // 7. Video Hover Gallery, Filter Tabs & Modal Popup
+  const videoCards = document.querySelectorAll('.v-gal-card');
+  const videoModal = document.getElementById('videoModal');
+  const modalVideoPlayer = document.getElementById('modalVideoPlayer');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalCloseBtn = document.getElementById('modalCloseBtn');
+  const filterBtns = document.querySelectorAll('.gal-filter-btn');
+
+  // Category Filtering
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const category = btn.getAttribute('data-filter');
+
+      videoCards.forEach(card => {
+        const cardCat = card.getAttribute('data-category');
+        if (category === 'all' || cardCat === category) {
+          gsap.to(card, { opacity: 1, scale: 1, duration: 0.4, display: 'block' });
+        } else {
+          gsap.to(card, { opacity: 0, scale: 0.88, duration: 0.3, display: 'none' });
+        }
+      });
+    });
+  });
+
+  // Video Hover & Tilt Animations
+  videoCards.forEach(card => {
+    const video = card.querySelector('.v-gal-video');
+    const badgeTxt = card.querySelector('.v-badge-txt');
+    const progressBar = card.querySelector('.v-card-progress');
+    let progressInterval = null;
+
+    card.addEventListener('mouseenter', () => {
+      card.classList.add('playing');
+      if (badgeTxt) badgeTxt.textContent = "Live Video Playing";
+      if (video) {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+        
+        // Progress bar simulation
+        if (progressBar) {
+          progressBar.style.width = '0%';
+          clearInterval(progressInterval);
+          progressInterval = setInterval(() => {
+            if (video.duration) {
+              const pct = (video.currentTime / video.duration) * 100;
+              progressBar.style.width = pct + '%';
+            }
+          }, 100);
+        }
+      }
+    });
+
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const rx = (((e.clientY - r.top) / r.height) - 0.5) * -12;
+      const ry = (((e.clientX - r.left) / r.width) - 0.5) * 12;
+      gsap.to(card, { rotateX: rx, rotateY: ry, duration: 0.2, ease: "power1.out" });
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.classList.remove('playing');
+      if (badgeTxt) badgeTxt.textContent = "Hover to Play Video";
+      if (video) video.pause();
+      if (progressBar) progressBar.style.width = '0%';
+      clearInterval(progressInterval);
+      gsap.to(card, { rotateX: 0, rotateY: 0, duration: 0.5, ease: "power2.out" });
+    });
+
+    card.addEventListener('click', () => {
+      const vSrc = card.getAttribute('data-video');
+      const vTitle = card.getAttribute('data-title');
+      const vDesc = card.getAttribute('data-desc');
+
+      if (vSrc && videoModal) {
+        modalVideoPlayer.src = vSrc;
+        modalTitle.textContent = vTitle;
+        modalDesc.textContent = vDesc;
+        videoModal.classList.add('open');
+        modalVideoPlayer.play().catch(() => {});
+        if (typeof lenis !== 'undefined') lenis.stop();
+      }
+    });
+  });
+
+  function closeModal() {
+    if (videoModal) {
+      videoModal.classList.remove('open');
+      modalVideoPlayer.pause();
+      modalVideoPlayer.src = "";
+      if (typeof lenis !== 'undefined') lenis.start();
+    }
+  }
+
+  if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+  if (videoModal) videoModal.addEventListener('click', (e) => {
+    if (e.target === videoModal) closeModal();
+  });
+
+  // Neighborhood Interactive Modal Handlers
+  const areaPillItems = document.querySelectorAll('.area-pill-item');
+  const neighborhoodModal = document.getElementById('neighborhoodModal');
+  const neighborhoodModalClose = document.getElementById('neighborhoodModalClose');
+  const nModalTitle = document.getElementById('nModalTitle');
+  const nModalDesc = document.getElementById('nModalDesc');
+  const nModalStat = document.getElementById('nModalStat');
+  const nModalBtnCity = document.getElementById('nModalBtnCity');
+
+  areaPillItems.forEach(pill => {
+    pill.addEventListener('click', () => {
+      const city = pill.getAttribute('data-area') || 'St. Louis';
+      const count = pill.getAttribute('data-count') || '40+';
+
+      if (neighborhoodModal && nModalTitle) {
+        nModalTitle.textContent = city + ', MO Premier Remodels';
+        nModalDesc.textContent = `Accolade Kitchen & Bath has completed ${count}+ luxury kitchen and master bath renovations in ${city}. Owner Richard Terry is on-site daily to ensure top craftsmanship.`;
+        nModalStat.textContent = count + '+';
+        if (nModalBtnCity) nModalBtnCity.textContent = city;
+        neighborhoodModal.classList.add('active');
+      }
+    });
+  });
+
+  if (neighborhoodModalClose) {
+    neighborhoodModalClose.addEventListener('click', () => {
+      neighborhoodModal.classList.remove('active');
+    });
+  }
+  if (neighborhoodModal) {
+    neighborhoodModal.addEventListener('click', (e) => {
+      if (e.target === neighborhoodModal) neighborhoodModal.classList.remove('active');
+    });
+  }
+
+  // 8. Marquee Continuous Animation
+  const marqueeLeft = document.getElementById('marqueeLeft');
+  const marqueeRight = document.getElementById('marqueeRight');
+  let leftX = 0, rightX = -50;
+  if (marqueeLeft && marqueeRight) {
+    gsap.ticker.add(() => {
+      leftX -= 0.08; rightX += 0.08;
+      if (leftX <= -50) leftX = 0;
+      if (rightX >= 0) rightX = -50;
+      marqueeLeft.style.transform = `translateX(${leftX}%)`;
+      marqueeRight.style.transform = `translateX(${rightX}%)`;
+    });
+  }
+
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+});
+</script>
+</body>
+</html>
